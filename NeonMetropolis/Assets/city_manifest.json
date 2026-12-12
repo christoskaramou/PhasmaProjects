@@ -1,0 +1,406 @@
+{
+  "block_size": 128.0,
+  "grid_size": 16,
+  "archetypes": {
+    "tower_deco": {
+      "pemesh": "Models/City/tower_deco.pemesh",
+      "albedo_tex": "Textures/City/facade_albedo.png",
+      "normal_tex": "Textures/City/facade_normal.png",
+      "mr_tex": "Textures/City/facade_mr.png",
+      "window_mode": 1,
+      "window_scale_x": 3.4,
+      "window_scale_y": 3.8,
+      "roughness": 0.62,
+      "metallic": 0.08,
+      "lod1": 190.0,
+      "lod2": 360.0,
+      "min_dist": 0.0,
+      "max_dist": 490.0,
+      "casts_shadows": true,
+      "size": [
+        24.6,
+        60.0,
+        24.6
+      ]
+    },
+    "tower_glass": {
+      "pemesh": "Models/City/tower_glass.pemesh",
+      "albedo_tex": "Textures/City/glass_albedo.png",
+      "normal_tex": "Textures/City/glass_normal.png",
+      "mr_tex": "Textures/City/glass_mr.png",
+      "window_mode": 2,
+      "window_scale_x": 2.8,
+      "window_scale_y": 3.6,
+      "roughness": 0.88,
+      "metallic": 0.9,
+      "lod1": 210.0,
+      "lod2": 390.0,
+      "min_dist": 0.0,
+      "max_dist": 520.0,
+      "casts_shadows": true,
+      "size": [
+        26.36,
+        72.0,
+        26.36
+      ]
+    },
+    "tower_brutalist": {
+      "pemesh": "Models/City/tower_brutalist.pemesh",
+      "albedo_tex": "Textures/City/facade_albedo.png",
+      "normal_tex": "Textures/City/facade_normal.png",
+      "mr_tex": "Textures/City/facade_mr.png",
+      "window_mode": 1,
+      "window_scale_x": 3.6,
+      "window_scale_y": 4.0,
+      "roughness": 0.78,
+      "metallic": 0.06,
+      "lod1": 180.0,
+      "lod2": 340.0,
+      "min_dist": 0.0,
+      "max_dist": 480.0,
+      "casts_shadows": true,
+      "size": [
+        28.0,
+        48.0,
+        22.0
+      ]
+    },
+    "midrise_block": {
+      "pemesh": "Models/City/midrise_block.pemesh",
+      "albedo_tex": "Textures/City/facade_albedo.png",
+      "normal_tex": "Textures/City/facade_normal.png",
+      "mr_tex": "Textures/City/facade_mr.png",
+      "window_mode": 1,
+      "window_scale_x": 3.2,
+      "window_scale_y": 3.4,
+      "roughness": 0.72,
+      "metallic": 0.06,
+      "lod1": 150.0,
+      "lod2": 290.0,
+      "min_dist": 0.0,
+      "max_dist": 420.0,
+      "casts_shadows": true,
+      "size": [
+        22.6,
+        24.0,
+        16.6
+      ]
+    },
+    "podium_arcade": {
+      "pemesh": "Models/City/podium_arcade.pemesh",
+      "albedo_tex": "Textures/City/facade_albedo.png",
+      "normal_tex": "Textures/City/facade_normal.png",
+      "mr_tex": "Textures/City/facade_mr.png",
+      "window_mode": 1,
+      "window_scale_x": 4.0,
+      "window_scale_y": 3.6,
+      "roughness": 0.66,
+      "metallic": 0.1,
+      "lod1": 140.0,
+      "lod2": 280.0,
+      "min_dist": 0.0,
+      "max_dist": 400.0,
+      "casts_shadows": true,
+      "size": [
+        28.6,
+        9.0,
+        28.6
+      ]
+    },
+    "roof_spire": {
+      "pemesh": "Models/City/roof_spire.pemesh",
+      "albedo_tex": "Textures/City/metal_albedo.png",
+      "normal_tex": "Textures/City/metal_normal.png",
+      "mr_tex": "Textures/City/metal_mr.png",
+      "window_mode": 0,
+      "window_scale_x": 1.0,
+      "window_scale_y": 1.0,
+      "roughness": 0.85,
+      "metallic": 0.95,
+      "lod1": 180.0,
+      "lod2": 340.0,
+      "min_dist": 0.0,
+      "max_dist": 480.0,
+      "casts_shadows": true,
+      "size": [
+        8.0,
+        24.0,
+        8.0
+      ]
+    },
+    "roof_hvac": {
+      "pemesh": "Models/City/roof_hvac.pemesh",
+      "albedo_tex": "Textures/City/metal_albedo.png",
+      "normal_tex": "Textures/City/metal_normal.png",
+      "mr_tex": "Textures/City/metal_mr.png",
+      "window_mode": 0,
+      "window_scale_x": 1.0,
+      "window_scale_y": 1.0,
+      "roughness": 0.9,
+      "metallic": 0.88,
+      "lod1": 90.0,
+      "lod2": 180.0,
+      "min_dist": 0.0,
+      "max_dist": 260.0,
+      "casts_shadows": true,
+      "size": [
+        6.0,
+        3.5,
+        4.0
+      ]
+    },
+    "skybridge": {
+      "pemesh": "Models/City/skybridge.pemesh",
+      "albedo_tex": "Textures/City/glass_albedo.png",
+      "normal_tex": "Textures/City/glass_normal.png",
+      "mr_tex": "Textures/City/glass_mr.png",
+      "window_mode": 1,
+      "window_scale_x": 2.4,
+      "window_scale_y": 3.2,
+      "roughness": 0.82,
+      "metallic": 0.85,
+      "lod1": 150.0,
+      "lod2": 280.0,
+      "min_dist": 0.0,
+      "max_dist": 400.0,
+      "casts_shadows": true,
+      "size": [
+        24.0,
+        4.5,
+        4.0
+      ]
+    },
+    "viaduct_span": {
+      "pemesh": "Models/City/viaduct_span.pemesh",
+      "albedo_tex": "Textures/City/facade_albedo.png",
+      "normal_tex": "Textures/City/facade_normal.png",
+      "mr_tex": "Textures/City/facade_mr.png",
+      "window_mode": 0,
+      "window_scale_x": 1.0,
+      "window_scale_y": 1.0,
+      "roughness": 0.8,
+      "metallic": 0.06,
+      "lod1": 160.0,
+      "lod2": 320.0,
+      "min_dist": 0.0,
+      "max_dist": 450.0,
+      "casts_shadows": true,
+      "size": [
+        32.0,
+        11.0,
+        10.0
+      ]
+    },
+    "road_block": {
+      "pemesh": "Models/City/road_block.pemesh",
+      "albedo_tex": "Textures/City/road_albedo.png",
+      "normal_tex": "Textures/City/road_normal.png",
+      "mr_tex": "Textures/City/road_mr.png",
+      "window_mode": 0,
+      "window_scale_x": 1.0,
+      "window_scale_y": 1.0,
+      "roughness": 0.92,
+      "metallic": 0.04,
+      "lod1": 240.0,
+      "lod2": 450.0,
+      "min_dist": 0.0,
+      "max_dist": 650.0,
+      "casts_shadows": false,
+      "size": [
+        128.0,
+        0.22,
+        128.0
+      ]
+    },
+    "streetlamp": {
+      "pemesh": "Models/City/streetlamp.pemesh",
+      "albedo_tex": "Textures/City/metal_albedo.png",
+      "normal_tex": "Textures/City/metal_normal.png",
+      "mr_tex": "Textures/City/metal_mr.png",
+      "window_mode": 0,
+      "window_scale_x": 1.0,
+      "window_scale_y": 1.0,
+      "roughness": 0.78,
+      "metallic": 0.92,
+      "lod1": 75.0,
+      "lod2": 150.0,
+      "min_dist": 0.0,
+      "max_dist": 220.0,
+      "casts_shadows": true,
+      "size": [
+        2.14,
+        8.511,
+        0.38
+      ]
+    },
+    "street_tree": {
+      "pemesh": "Models/City/street_tree.pemesh",
+      "albedo_tex": "Textures/City/facade_albedo.png",
+      "normal_tex": "Textures/City/facade_normal.png",
+      "mr_tex": "Textures/City/facade_mr.png",
+      "window_mode": 0,
+      "window_scale_x": 1.0,
+      "window_scale_y": 1.0,
+      "roughness": 0.85,
+      "metallic": 0.02,
+      "lod1": 85.0,
+      "lod2": 170.0,
+      "min_dist": 0.0,
+      "max_dist": 250.0,
+      "casts_shadows": true,
+      "size": [
+        4.598,
+        7.032,
+        4.196
+      ]
+    },
+    "plaza_kiosk": {
+      "pemesh": "Models/City/plaza_kiosk.pemesh",
+      "albedo_tex": "Textures/City/glass_albedo.png",
+      "normal_tex": "Textures/City/glass_normal.png",
+      "mr_tex": "Textures/City/glass_mr.png",
+      "window_mode": 1,
+      "window_scale_x": 2.0,
+      "window_scale_y": 2.8,
+      "roughness": 0.84,
+      "metallic": 0.86,
+      "lod1": 80.0,
+      "lod2": 160.0,
+      "min_dist": 0.0,
+      "max_dist": 240.0,
+      "casts_shadows": true,
+      "size": [
+        4.0,
+        3.2,
+        2.5
+      ]
+    },
+    "city_car": {
+      "pemesh": "Models/City/city_car.pemesh",
+      "albedo_tex": "Textures/City/metal_albedo.png",
+      "normal_tex": "Textures/City/metal_normal.png",
+      "mr_tex": "Textures/City/metal_mr.png",
+      "window_mode": 0,
+      "window_scale_x": 1.0,
+      "window_scale_y": 1.0,
+      "roughness": 0.7,
+      "metallic": 0.9,
+      "lod1": 70.0,
+      "lod2": 140.0,
+      "min_dist": 0.0,
+      "max_dist": 210.0,
+      "casts_shadows": true,
+      "size": [
+        1.9,
+        1.45,
+        4.42
+      ]
+    },
+    "hero_prism_monument": {
+      "pemesh": "Models/City/hero_prism_monument.pemesh",
+      "albedo_tex": "Textures/City/metal_albedo.png",
+      "normal_tex": "Textures/City/metal_normal.png",
+      "mr_tex": "Textures/City/metal_mr.png",
+      "window_mode": 0,
+      "window_scale_x": 1.0,
+      "window_scale_y": 1.0,
+      "roughness": 0.72,
+      "metallic": 0.92,
+      "lod1": 240.0,
+      "lod2": 600.0,
+      "min_dist": 0.0,
+      "max_dist": 1800.0,
+      "casts_shadows": true,
+      "size": [
+        17.654,
+        34.0,
+        17.654
+      ],
+      "scene_hero": true
+    },
+    "hlod_downtown": {
+      "pemesh": "Models/City/hlod_downtown.pemesh",
+      "albedo_tex": "Textures/City/glass_albedo.png",
+      "normal_tex": "Textures/City/glass_normal.png",
+      "mr_tex": "Textures/City/glass_mr.png",
+      "window_mode": 2,
+      "window_scale_x": 3.4,
+      "window_scale_y": 4.0,
+      "roughness": 0.8,
+      "metallic": 0.65,
+      "lod1": 700.0,
+      "lod2": 1400.0,
+      "min_dist": 420.0,
+      "max_dist": 2400.0,
+      "casts_shadows": true,
+      "size": [
+        128.0,
+        145.0,
+        128.0
+      ]
+    },
+    "hlod_midtown": {
+      "pemesh": "Models/City/hlod_midtown.pemesh",
+      "albedo_tex": "Textures/City/facade_albedo.png",
+      "normal_tex": "Textures/City/facade_normal.png",
+      "mr_tex": "Textures/City/facade_mr.png",
+      "window_mode": 1,
+      "window_scale_x": 3.4,
+      "window_scale_y": 3.8,
+      "roughness": 0.72,
+      "metallic": 0.1,
+      "lod1": 700.0,
+      "lod2": 1400.0,
+      "min_dist": 420.0,
+      "max_dist": 2400.0,
+      "casts_shadows": true,
+      "size": [
+        128.0,
+        80.0,
+        128.0
+      ]
+    },
+    "hlod_residential": {
+      "pemesh": "Models/City/hlod_residential.pemesh",
+      "albedo_tex": "Textures/City/facade_albedo.png",
+      "normal_tex": "Textures/City/facade_normal.png",
+      "mr_tex": "Textures/City/facade_mr.png",
+      "window_mode": 1,
+      "window_scale_x": 3.2,
+      "window_scale_y": 3.4,
+      "roughness": 0.76,
+      "metallic": 0.06,
+      "lod1": 700.0,
+      "lod2": 1400.0,
+      "min_dist": 420.0,
+      "max_dist": 2400.0,
+      "casts_shadows": true,
+      "size": [
+        128.0,
+        34.0,
+        128.0
+      ]
+    },
+    "hlod_waterfront": {
+      "pemesh": "Models/City/hlod_waterfront.pemesh",
+      "albedo_tex": "Textures/City/facade_albedo.png",
+      "normal_tex": "Textures/City/facade_normal.png",
+      "mr_tex": "Textures/City/facade_mr.png",
+      "window_mode": 1,
+      "window_scale_x": 3.8,
+      "window_scale_y": 3.6,
+      "roughness": 0.74,
+      "metallic": 0.12,
+      "lod1": 700.0,
+      "lod2": 1400.0,
+      "min_dist": 420.0,
+      "max_dist": 2400.0,
+      "casts_shadows": true,
+      "size": [
+        128.0,
+        26.0,
+        128.0
+      ]
+    }
+  }
+}

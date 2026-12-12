@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PhasmaEngine — Tier-1 Huge City Rendering Architecture &amp; Build Report</title>
+<style>
+  :root {
+    --bg: #0b101b;
+    --panel: #121a2b;
+    --panel-2: #172238;
+    --border: #263554;
+    --text: #e6eefc;
+    --muted: #93a7cc;
+    --accent: #38bdf8;
+    --amber: #f59e0b;
+    --green: #34d399;
+    --purple: #a78bfa;
+    --pink: #f472b6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at top right, #16223c, var(--bg) 55%);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 36px 24px 72px; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+    gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 32px;
+  }
+  h1 { margin: 0; font-size: 2rem; letter-spacing: -0.02em; }
+  .subtitle { color: var(--muted); margin-top: 6px; font-size: 1rem; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge {
+    padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+    border: 1px solid var(--border); background: var(--panel);
+  }
+  .badge.ok { border-color: rgba(52,211,153,0.45); color: var(--green); }
+  .badge.blue { border-color: rgba(56,189,248,0.45); color: var(--accent); }
+  .badge.amber { border-color: rgba(245,158,11,0.45); color: var(--amber); }
+
+  h2 {
+    margin: 40px 0 14px; font-size: 1.32rem; display: flex; align-items: center; gap: 10px;
+  }
+  h2::before {
+    content: ""; width: 5px; height: 20px; border-radius: 3px; background: var(--accent);
+  }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+    padding: 20px; margin-bottom: 20px; box-shadow: 0 12px 32px rgba(0,0,0,0.28);
+  }
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; margin-bottom: 24px;
+  }
+  .kpi {
+    background: linear-gradient(180deg, var(--panel-2), var(--panel));
+    border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
+  }
+  .kpi .val { font-size: 1.75rem; font-weight: 700; color: var(--accent); line-height: 1.15; }
+  .kpi .val.green { color: var(--green); }
+  .kpi .val.amber { color: var(--amber); }
+  .kpi .lbl { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+
+  .svg-box { overflow-x: auto; padding: 8px 0; }
+  svg { width: 100%; height: auto; display: block; }
+
+  .timeline {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px;
+  }
+  .step {
+    background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px;
+    padding: 15px 16px; position: relative;
+  }
+  .step .num {
+    display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; padding: 2px 8px; border-radius: 6px;
+    background: rgba(56,189,248,0.16); color: var(--accent); margin-bottom: 8px;
+  }
+  .step.done .num { background: rgba(52,211,153,0.16); color: var(--green); }
+  .step h3 { margin: 0 0 6px; font-size: 0.98rem; }
+  .step p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+
+  .cols-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 18px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  code {
+    font-family: 'Cascadia Code', Consolas, monospace; font-size: 0.82rem;
+    background: rgba(56,189,248,0.1); color: #bae6fd; padding: 1px 5px; border-radius: 4px;
+  }
+  .tag-new { color: var(--green); font-weight: 700; font-size: 0.75rem; }
+  .tag-mod { color: var(--amber); font-weight: 700; font-size: 0.75rem; }
+
+  .bar-row { margin: 10px 0; }
+  .bar-meta { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 4px; }
+  .bar-track { background: #0c1322; border-radius: 8px; height: 14px; overflow: hidden; border: 1px solid var(--border); }
+  .bar-fill { height: 100%; border-radius: 7px; }
+  .bar-vk { background: linear-gradient(90deg, #0ea5e9, #38bdf8); }
+  .bar-dx { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
+  .bar-hlod-on { background: linear-gradient(90deg, #10b981, #34d399); }
+  .bar-hlod-off { background: linear-gradient(90deg, #d97706, #f59e0b); }
+
+  .gallery {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 18px;
+  }
+  figure {
+    margin: 0; background: var(--panel-2); border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden;
+  }
+  figure img { width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover; }
+  figcaption { padding: 12px 14px; font-size: 0.85rem; color: var(--muted); }
+  figcaption strong { color: var(--text); display: block; margin-bottom: 3px; }
+  footer { margin-top: 44px; color: var(--muted); font-size: 0.82rem; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>PhasmaEngine &mdash; Huge City Rendering Stack</h1>
+      <div class="subtitle">Visual Architecture, Step-by-Step Build Track &amp; Live Vulkan/DX12 Verification (<code>NeonMetropolis</code> 2&times;2 km)</div>
+    </div>
+    <div class="badges">
+      <span class="badge ok">Vulkan 1.4 Heaps: 0 Warn / 0 Err</span>
+      <span class="badge ok">DX12 Tier 3: 0 Warn / 0 Err</span>
+      <span class="badge blue">2560&times;1369 TAA + RCAS + GTAO</span>
+      <span class="badge amber">Verified 2026-12-03</span>
+    </div>
+  </header>
+
+  <section class="kpi-grid">
+    <div class="kpi"><div class="val">204.9 FPS</div><div class="lbl">Vulkan Aerial 2&times;2 km Skyline (70 draws)</div></div>
+    <div class="kpi"><div class="val">197.4 FPS</div><div class="lbl">DX12 Aerial 2&times;2 km Skyline (70 draws)</div></div>
+    <div class="kpi"><div class="val green">8.4&times; Fewer Tris</div><div class="lbl">HLOD ON (59.4k) vs OFF (499.5k)</div></div>
+    <div class="kpi"><div class="val amber">4,501&ndash;5,568</div><div class="lbl">Active GPU Instances (256 Blocks, 18 Kits)</div></div>
+    <div class="kpi"><div class="val">16 PE Files</div><div class="lbl">8 New + 8 Modified in PhasmaEngine</div></div>
+    <div class="kpi"><div class="val green">0 / 0</div><div class="lbl">Runtime Warnings &amp; Errors (VK &amp; DX12)</div></div>
+  </section>
+
+  <h2>1. Step-by-Step Execution Timeline</h2>
+  <div class="timeline">
+    <div class="step done">
+      <span class="num">Step 1 &bull; Audit &amp; Design</span>
+      <h3>Locked Engine &amp; Asset Contracts</h3>
+      <p>Inspected <code>HingeField</code>, <code>GbufferPass</code>, <code>ShadowPass</code>, <code>SceneBuffers</code>, and <code>PhasmaCook</code>. Locked the <code>instance_field</code> Lua API (stride 10) and 19-archetype <code>city_manifest.json</code> contract.</p>
+    </div>
+    <div class="step done">
+      <span class="num">Step 2 &bull; PE Engine (Parallel)</span>
+      <h3>Implemented <code>InstanceField</code></h3>
+      <p>Added <code>InstanceField.h/.cpp</code>, Lua bindings, 4 HLSL shaders + <code>passinfo</code>, bindless <code>Scene::RegisterExternalTexture</code>, meshopt 3-LOD generation, and GBuffer/Shadow pass hooks. Built Release <code>PhasmaPlayer.exe</code> cleanly.</p>
+    </div>
+    <div class="step done">
+      <span class="num">Step 3 &bull; Asset Kit (Parallel)</span>
+      <h3>Generated &amp; Cooked 19 <code>.pemesh</code></h3>
+      <p>Built <code>build_city_kit.py</code>: 14 modular pieces, 4 merged 128&times;128 m district HLODs, 1 clustered hero monument (130 clusters), and 12 seamless 1024&times;1024 PBR trim PNGs cooked via <code>PhasmaCook --batch</code>.</p>
+    </div>
+    <div class="step done">
+      <span class="num">Step 4 &bull; 2&times;2 km City (Parallel)</span>
+      <h3>Built <code>NeonMetropolis</code></h3>
+      <p>Created 256-block city generator, dynamic 5&times;5 street-prop cell streamer, HLOD distance bands, 48-light Forward+ pool, dusk HDR skybox, TAA+RCAS+GTAO pipeline, and 5 viewpoints.</p>
+    </div>
+    <div class="step done">
+      <span class="num">Step 5 &bull; Live Capture &amp; Fixes</span>
+      <h3>Visual Inspection &amp; Polish</h3>
+      <p>Ran Vulkan + DX12 captures. Caught &amp; fixed: geometric normal <code>N</code> in parallax windows (eliminated close-up normal-wobble blotching), View 2 plaza framing, scene-bound clustered Hero Monument (0 warnings), and full-range HLOD OFF comparison.</p>
+    </div>
+    <div class="step done">
+      <span class="num">Step 6 &bull; Final Verify &amp; Wiki</span>
+      <h3>Clean Parity &amp; Documentation</h3>
+      <p>Re-verified all 5 views + HLOD benchmarks on Vulkan &amp; DX12 (0 warnings, 0 errors), documented <code>InstanceField</code> in <code>PhasmaEngine/docs/wiki/architecture/rendering.md</code>, passed <code>lint.sh</code>, and produced this visual report.</p>
+    </div>
+  </div>
+
+  <h2>2. What Was Added in PhasmaEngine — Architecture Flow</h2>
+  <div class="card svg-box">
+    <svg viewBox="0 0 1220 470" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+        </marker>
+        <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+        </marker>
+        <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+        </marker>
+      </defs>
+
+      <!-- Group backgrounds -->
+      <rect x="14" y="16" width="250" height="436" rx="12" fill="#0f172a" stroke="#263554" stroke-dasharray="6 4"/>
+      <text x="30" y="42" fill="#93a7cc" font-size="13" font-weight="700">1. COOKED ASSETS &amp; LUA API</text>
+
+      <rect x="294" y="16" width="380" height="436" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.55"/>
+      <text x="310" y="42" fill="#38bdf8" font-size="13" font-weight="700">2. NEW PE SUBSYSTEM: InstanceField</text>
+
+      <rect x="704" y="16" width="248" height="436" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-opacity="0.55"/>
+      <text x="720" y="42" fill="#f59e0b" font-size="13" font-weight="700">3. RENDER PASS HOOKS</text>
+
+      <rect x="980" y="16" width="226" height="436" rx="12" fill="#0f172a" stroke="#34d399" stroke-opacity="0.55"/>
+      <text x="996" y="42" fill="#34d399" font-size="13" font-weight="700">4. EXISTING PE STACK</text>
+
+      <!-- Col 1 Boxes -->
+      <rect x="30" y="64" width="218" height="78" rx="9" fill="#172238" stroke="#334155"/>
+      <text x="42" y="88" fill="#e6eefc" font-size="13" font-weight="700">Cooked .pemesh Kit</text>
+      <text x="42" y="108" fill="#93a7cc" font-size="11.5">14 modular pieces + 4 HLODs</text>
+      <text x="42" y="126" fill="#93a7cc" font-size="11.5">12 PBR trim PNGs (1024&sup2;)</text>
+
+      <rect x="30" y="170" width="218" height="110" rx="9" fill="#172238" stroke="#38bdf8"/>
+      <text x="42" y="194" fill="#38bdf8" font-size="13" font-weight="700">InstanceFieldBindings.cpp</text>
+      <text x="42" y="214" fill="#e6eefc" font-size="11.5">Lua table: instance_field.*</text>
+      <text x="42" y="232" fill="#93a7cc" font-size="11">register_pemesh / set_dist_range</text>
+      <text x="42" y="249" fill="#93a7cc" font-size="11">set_cell_instances (raw stack)</text>
+      <text x="42" y="266" fill="#93a7cc" font-size="11">remove_cell / stats()</text>
+
+      <rect x="30" y="310" width="218" height="118" rx="9" fill="#172238" stroke="#334155"/>
+      <text x="42" y="334" fill="#e6eefc" font-size="13" font-weight="700">Scene::RegisterExternalTexture</text>
+      <text x="42" y="354" fill="#93a7cc" font-size="11.5">Adds trim PNGs to scene</text>
+      <text x="42" y="372" fill="#93a7cc" font-size="11.5">pe_textures[] bindless table</text>
+      <text x="42" y="390" fill="#34d399" font-size="11.5">Zero UploadBuffers() rebuild</text>
+      <text x="42" y="408" fill="#93a7cc" font-size="11">SceneBuffers.cpp / Serializer</text>
+
+      <!-- Col 2 Boxes -->
+      <rect x="312" y="64" width="344" height="106" rx="9" fill="#172238" stroke="#38bdf8"/>
+      <text x="326" y="88" fill="#38bdf8" font-size="13" font-weight="700">Archetype Registry &amp; Meshopt LODs</text>
+      <text x="326" y="108" fill="#e6eefc" font-size="11.5">Bakes .pemesh nodes &rarr; InstanceVertex (48 B)</text>
+      <text x="326" y="126" fill="#e6eefc" font-size="11.5">+ dedicated ShadowPosition buffer (12 B vec3)</text>
+      <text x="326" y="144" fill="#34d399" font-size="11.5">Auto 3 LODs: LOD0 100% | LOD1 ~35% | LOD2 ~12%</text>
+      <text x="326" y="161" fill="#93a7cc" font-size="11">ArchetypeMaterialGpu (32 B): 32-bit bindless tex IDs</text>
+
+      <rect x="312" y="190" width="344" height="114" rx="9" fill="#172238" stroke="#38bdf8"/>
+      <text x="326" y="214" fill="#38bdf8" font-size="13" font-weight="700">Spatial Cell Buckets &amp; Staged Upload</text>
+      <text x="326" y="234" fill="#e6eefc" font-size="11.5">InstanceGpu (48 B): pos, scale, yaw, tint, emissive, seed</text>
+      <text x="326" y="252" fill="#e6eefc" font-size="11.5">Grouped by (cellKey, archetypeId) + exact world AABB</text>
+      <text x="326" y="270" fill="#34d399" font-size="11.5">RecordUploads(): CopyBufferStaged on dirty ranges</text>
+      <text x="326" y="288" fill="#93a7cc" font-size="11">Incremental cell add/remove &mdash; zero scene stall</text>
+
+      <rect x="312" y="324" width="344" height="106" rx="9" fill="#172238" stroke="#38bdf8"/>
+      <text x="326" y="348" fill="#38bdf8" font-size="13" font-weight="700">ForEachVisible() Culling &amp; Coalescing</text>
+      <text x="326" y="368" fill="#e6eefc" font-size="11.5">1. Frustum AABB cull per cell bucket</text>
+      <text x="326" y="386" fill="#e6eefc" font-size="11.5">2. [minDist, maxDist] band (detail &harr; HLOD swap)</text>
+      <text x="326" y="404" fill="#e6eefc" font-size="11.5">3. Pick LOD0/1/2 + merge contiguous runs &rarr; DrawIndexed</text>
+      <text x="326" y="421" fill="#93a7cc" font-size="11">Tracks live visibleCells / Draws / Instances / Tris</text>
+
+      <!-- Col 3 Boxes -->
+      <rect x="720" y="72" width="216" height="174" rx="9" fill="#172238" stroke="#f59e0b"/>
+      <text x="734" y="96" fill="#f59e0b" font-size="13" font-weight="700">GbufferOpaquePass</text>
+      <text x="734" y="116" fill="#e6eefc" font-size="11.5">instance_gbuffer.passinfo</text>
+      <text x="734" y="134" fill="#e6eefc" font-size="11.5">InstanceGBufferVS.hlsl</text>
+      <text x="734" y="152" fill="#e6eefc" font-size="11.5">InstanceGBufferPS.hlsl:</text>
+      <text x="734" y="170" fill="#93a7cc" font-size="11">&bull; Bindless pe_textures[]</text>
+      <text x="734" y="187" fill="#38bdf8" font-size="11">&bull; Parallax 3D Interiors (geom N)</text>
+      <text x="734" y="204" fill="#93a7cc" font-size="11">&bull; fwidth AA mullions + blinds</text>
+      <text x="734" y="221" fill="#93a7cc" font-size="11">&bull; TAA velocity + visibility=0</text>
+
+      <rect x="720" y="274" width="216" height="132" rx="9" fill="#172238" stroke="#f59e0b"/>
+      <text x="734" y="298" fill="#f59e0b" font-size="13" font-weight="700">ShadowPass (4 CSM)</text>
+      <text x="734" y="318" fill="#e6eefc" font-size="11.5">InstanceShadowVS.hlsl</text>
+      <text x="734" y="338" fill="#93a7cc" font-size="11">&bull; 12 B position-only stream</text>
+      <text x="734" y="356" fill="#93a7cc" font-size="11">&bull; Auto LOD2 coarse casters</text>
+      <text x="734" y="374" fill="#93a7cc" font-size="11">&bull; Distance culled (&le;350 m)</text>
+      <text x="734" y="392" fill="#34d399" font-size="11">&bull; Vulkan + DX12 identical</text>
+
+      <!-- Col 4 Boxes -->
+      <rect x="996" y="72" width="194" height="68" rx="9" fill="#172238" stroke="#34d399"/>
+      <text x="1008" y="96" fill="#34d399" font-size="12.5" font-weight="700">Forward+ &amp; GTAO</text>
+      <text x="1008" y="114" fill="#93a7cc" font-size="11">48 pooled street lights</text>
+      <text x="1008" y="130" fill="#93a7cc" font-size="11">Multi-bounce bent-normal AO</text>
+
+      <rect x="996" y="156" width="194" height="68" rx="9" fill="#172238" stroke="#34d399"/>
+      <text x="1008" y="180" fill="#34d399" font-size="12.5" font-weight="700">Cluster Geometry</text>
+      <text x="1008" y="198" fill="#93a7cc" font-size="11">Hero Prism Monument</text>
+      <text x="1008" y="214" fill="#93a7cc" font-size="11">130 meshopt clusters + Hi-Z</text>
+
+      <rect x="996" y="240" width="194" height="68" rx="9" fill="#172238" stroke="#34d399"/>
+      <text x="1008" y="264" fill="#34d399" font-size="12.5" font-weight="700">HDR + Bloom + SSR</text>
+      <text x="1008" y="282" fill="#93a7cc" font-size="11">Dusk IBL cubemap + fog</text>
+      <text x="1008" y="298" fill="#93a7cc" font-size="11">Wet-road specular &amp; glow</text>
+
+      <rect x="996" y="324" width="194" height="68" rx="9" fill="#172238" stroke="#34d399"/>
+      <text x="1008" y="348" fill="#34d399" font-size="12.5" font-weight="700">TAA + RCAS Output</text>
+      <text x="1008" y="366" fill="#93a7cc" font-size="11">Smooth edges &amp; thin spires</text>
+      <text x="1008" y="382" fill="#93a7cc" font-size="11">Zero window shimmer</text>
+
+      <!-- Arrows -->
+      <path d="M 248 103 L 308 103" stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+      <path d="M 248 228 L 308 228" stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+      <path d="M 248 364 L 280 364 L 280 140 L 308 140" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4 3" fill="none" marker-end="url(#arrow)"/>
+      <path d="M 484 170 L 484 188" stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+      <path d="M 484 304 L 484 322" stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+      <path d="M 656 360 L 686 360 L 686 160 L 716 160" stroke="#f59e0b" stroke-width="2" fill="none" marker-end="url(#arrowAmber)"/>
+      <path d="M 656 385 L 686 385 L 686 340 L 716 340" stroke="#f59e0b" stroke-width="2" fill="none" marker-end="url(#arrowAmber)"/>
+      <path d="M 936 160 L 964 160 L 964 106 L 992 106" stroke="#34d399" stroke-width="1.8" fill="none" marker-end="url(#arrowGreen)"/>
+      <path d="M 936 160 L 964 160 L 964 274 L 992 274" stroke="#34d399" stroke-width="1.8" fill="none" marker-end="url(#arrowGreen)"/>
+      <path d="M 936 160 L 964 160 L 964 358 L 992 358" stroke="#34d399" stroke-width="1.8" fill="none" marker-end="url(#arrowGreen)"/>
+      <path d="M 936 340 L 964 340 L 964 106" stroke="#34d399" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+    </svg>
+  </div>
+
+  <h2>3. Live Performance Benchmarks (RTX 4080 SUPER, 2560&times;1369, Immediate Present)</h2>
+  <div class="cols-2">
+    <div class="card">
+      <h3 style="margin-top:0">Vulkan vs. DX12 FPS Across All 5 Curated Views</h3>
+      <div class="bar-row">
+        <div class="bar-meta"><span>View 1: Grand Ave Street Canyon (54 draws, 275k tris)</span><span>VK <b>86.1</b> &bull; DX12 <b>68.3</b></span></div>
+        <div class="bar-track"><div class="bar-fill bar-vk" style="width:42%"></div></div>
+        <div class="bar-track" style="margin-top:3px"><div class="bar-fill bar-dx" style="width:33%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-meta"><span>View 2: Central Plaza &amp; Hero Monument (69 draws, 286k tris)</span><span>VK <b>96.4</b> &bull; DX12 <b>82.5</b></span></div>
+        <div class="bar-track"><div class="bar-fill bar-vk" style="width:47%"></div></div>
+        <div class="bar-track" style="margin-top:3px"><div class="bar-fill bar-dx" style="width:40%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-meta"><span>View 3: Rooftop Dusk Overlook (83 draws, 154k tris)</span><span>VK <b>123.6</b> &bull; DX12 <b>108.5</b></span></div>
+        <div class="bar-track"><div class="bar-fill bar-vk" style="width:60%"></div></div>
+        <div class="bar-track" style="margin-top:3px"><div class="bar-fill bar-dx" style="width:53%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-meta"><span>View 4: Aerial 2&times;2 km Skyline (70 draws, 59k tris)</span><span>VK <b>204.9</b> &bull; DX12 <b>197.4</b></span></div>
+        <div class="bar-track"><div class="bar-fill bar-vk" style="width:100%"></div></div>
+        <div class="bar-track" style="margin-top:3px"><div class="bar-fill bar-dx" style="width:96%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-meta"><span>View 5: Window Detail &amp; AA Close-Up (72 draws, 91k tris)</span><span>VK <b>120.6</b> &bull; DX12 <b>92.5</b></span></div>
+        <div class="bar-track"><div class="bar-fill bar-vk" style="width:59%"></div></div>
+        <div class="bar-track" style="margin-top:3px"><div class="bar-fill bar-dx" style="width:45%"></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Aerial 2&times;2 km Skyline: District HLOD ON vs. OFF</h3>
+      <div class="bar-row">
+        <div class="bar-meta"><span>Visible Triangles &mdash; HLOD ON</span><span><b>59,356 tris</b> (8.4&times; lower)</span></div>
+        <div class="bar-track"><div class="bar-fill bar-hlod-on" style="width:11.9%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-meta"><span>Visible Triangles &mdash; HLOD OFF (Full Modular 2&times;2 km)</span><span><b>499,538 tris</b></span></div>
+        <div class="bar-track"><div class="bar-fill bar-hlod-off" style="width:100%"></div></div>
+      </div>
+      <div class="bar-row" style="margin-top:18px">
+        <div class="bar-meta"><span>Visible Instances &mdash; HLOD ON</span><span><b>311 instances</b> (3.2&times; lower)</span></div>
+        <div class="bar-track"><div class="bar-fill bar-hlod-on" style="width:31.5%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-meta"><span>Visible Instances &mdash; HLOD OFF</span><span><b>986 instances</b></span></div>
+        <div class="bar-track"><div class="bar-fill bar-hlod-off" style="width:100%"></div></div>
+      </div>
+      <div class="bar-row" style="margin-top:18px">
+        <div class="bar-meta"><span>DX12 Aerial FPS &mdash; HLOD ON vs OFF</span><span><b>174.7 FPS</b> vs <b>156.7 FPS</b> (+11.5%)</span></div>
+        <div class="bar-track"><div class="bar-fill bar-hlod-on" style="width:88%"></div></div>
+        <div class="bar-track" style="margin-top:3px"><div class="bar-fill bar-hlod-off" style="width:79%"></div></div>
+      </div>
+      <p style="font-size:0.83rem;color:var(--muted);margin-top:14px">
+        Both backends ran with <strong>0 warnings, 0 errors</strong>, 25 streamed street cells (~2,600&ndash;3,660 active street props), and 48 leapfrogging Forward+ point lights.
+      </p>
+    </div>
+  </div>
+
+  <h2>4. Complete Inventory of Changes</h2>
+  <div class="cols-2">
+    <div class="card">
+      <h3 style="margin-top:0">Added &amp; Modified in <code>PhasmaEngine</code> (17 files)</h3>
+      <table>
+        <thead><tr><th>State</th><th>File</th><th>Role</th></tr></thead>
+        <tbody>
+          <tr><td class="tag-new">NEW</td><td><code>Phasma/Runtime/Code/Scene/InstanceField.h/.cpp</code></td><td>Archetype registry, 3-LOD meshopt simplifier, cell buckets, staged GPU upload, frustum + distance-band culling</td></tr>
+          <tr><td class="tag-new">NEW</td><td><code>Phasma/Runtime/Code/Script/Bindings/Scene/InstanceFieldBindings.cpp</code></td><td>Lua <code>instance_field</code> API with raw-stack stride-10 ingestion</td></tr>
+          <tr><td class="tag-new">NEW</td><td><code>Shaders/Field/InstanceField.hlsl</code>, <code>InstanceGBufferVS.hlsl</code>, <code>InstanceGBufferPS.hlsl</code>, <code>InstanceShadowVS.hlsl</code>, <code>instance_gbuffer.passinfo</code></td><td>Vulkan/DX12 G-buffer + shadow shaders, bindless PBR sampling, <code>fwidth</code>-AA parallax interior windows</td></tr>
+          <tr><td class="tag-mod">MOD</td><td><code>Scene.h</code>, <code>Scene.cpp</code>, <code>SceneBuffers.cpp</code>, <code>SceneSerializer.cpp</code></td><td><code>EnsureInstanceField</code>, <code>RegisterExternalTexture</code>, upload hook, clean reset on scene reload</td></tr>
+          <tr><td class="tag-mod">MOD</td><td><code>GbufferPass.h/.cpp</code>, <code>ShadowPass.h/.cpp</code></td><td>Instanced opaque G-buffer pipeline &amp; LOD2 shadow caster pipeline</td></tr>
+          <tr><td class="tag-mod">MOD</td><td><code>docs/wiki/architecture/rendering.md</code></td><td>Documented <code>InstanceField</code> contract, pitfalls, and verified metrics</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Created in <code>PhasmaProjects/NeonMetropolis</code></h3>
+      <table>
+        <thead><tr><th>Component</th><th>Path</th><th>Details</th></tr></thead>
+        <tbody>
+          <tr><td>Asset Builder &amp; Cooker</td><td><code>tools/build_city_kit.py</code></td><td>Generates 19 validated <code>.obj</code> meshes, 12 seamless 1024&sup2; PBR PNGs, cooks via <code>PhasmaCook --batch</code> &amp; <code>--clusters</code></td></tr>
+          <tr><td>Cooked Kit + HLODs</td><td><code>Assets/Models/City/*.pemesh</code></td><td>14 modular pieces + 4 merged 128 m HLOD blocks + <code>hero_prism_monument.pemesh</code> (130 clusters)</td></tr>
+          <tr><td>PBR Trim Textures</td><td><code>Assets/Textures/City/*.png</code></td><td>4 material families (<code>facade</code>, <code>glass</code>, <code>road</code>, <code>metal</code>) &times; Albedo/Normal/MR</td></tr>
+          <tr><td>City Manifest</td><td><code>Assets/city_manifest.json</code></td><td>Archetype metadata, window modes, LOD/HLOD bands, dimensions</td></tr>
+          <tr><td>Scene &amp; Pipeline</td><td><code>Assets/Scenes/metropolis.pescene</code>, <code>city_pipeline.lua</code>, <code>dusk.hdr</code></td><td>Dusk HDR skybox, TAA+RCAS, GTAO, Forward+, cluster geometry, SSR, bloom</td></tr>
+          <tr><td>2&times;2 km Streamer</td><td><code>Assets/Scripts/city_controller.lua</code></td><td>256 blocks, dynamic 5&times;5 street streamer, 48 Forward+ lights, 5 views, HUD &amp; MCP hooks</td></tr>
+          <tr><td>Runner &amp; Harness</td><td><code>run.ps1</code>, <code>tools/verify_and_capture.py</code></td><td>Launches Vulkan/DX12 Player, automates multi-view captures &amp; HLOD benchmarking</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>5. Live Verified Captures (Vulkan &amp; DX12)</h2>
+  <div class="gallery">
+    <figure>
+      <img src="captures/vulkan/view1_street_canyon.png" alt="Grand Avenue Street Canyon (Vulkan)">
+      <figcaption><strong>View 1 &mdash; Grand Avenue Street Canyon (Vulkan, 86.1 FPS)</strong>54 draws, 818 visible instances, Forward+ streetlamps, wet asphalt reflections, and clustered Hero Prism Monument down the vista.</figcaption>
+    </figure>
+    <figure>
+      <img src="captures/vulkan/view2_central_plaza.png" alt="Central Plaza & Hero Monument (Vulkan)">
+      <figcaption><strong>View 2 &mdash; Central Plaza &amp; Hero Monument (Vulkan, 96.4 FPS)</strong>Clustered hero monument (130 meshopt clusters) framed by emerald trees, traffic, viaduct, and instanced glass towers.</figcaption>
+    </figure>
+    <figure>
+      <img src="captures/dx12/view2_central_plaza.png" alt="Central Plaza & Hero Monument (DX12)">
+      <figcaption><strong>View 2 &mdash; DX12 Parity Check (DX12, 82.5 FPS)</strong>Pixel-accurate Vulkan/DX12 parity with 0 debug/runtime warnings and 0 errors.</figcaption>
+    </figure>
+    <figure>
+      <img src="captures/vulkan/view3_rooftop_dusk.png" alt="Rooftop Dusk Overlook (Vulkan)">
+      <figcaption><strong>View 3 &mdash; Rooftop Dusk Overlook (Vulkan, 123.6 FPS)</strong>83 draws across rooftop HVAC units, stepped Art-Deco setbacks, spires, and dense parallax-lit facades.</figcaption>
+    </figure>
+    <figure>
+      <img src="captures/vulkan/view4_aerial_skyline.png" alt="Aerial 2x2 km Skyline HLOD ON">
+      <figcaption><strong>View 4 &mdash; Aerial 2&times;2 km Skyline, HLOD ON (Vulkan, 204.9 FPS)</strong>281 visible cells in 70 draws, 59,356 triangles across the full 2,048&times;2,048 m metropolis.</figcaption>
+    </figure>
+    <figure>
+      <img src="captures/vulkan/view5_window_detail_aa.png" alt="Window Detail & AA Close-Up">
+      <figcaption><strong>View 5 &mdash; Window Detail &amp; TAA+RCAS Close-Up (Vulkan, 120.6 FPS)</strong>3D parallax room interiors (blinds, ceiling glow, color palettes) with smooth anti-aliased mullions and zero normal-wobble noise.</figcaption>
+    </figure>
+  </div>
+
+  <footer>PhasmaEngine Tier-1 City Rendering Report &bull; Generated 2026-12-03 &bull; Vulkan 1.4 Descriptor Heaps &amp; DirectX 12</footer>
+</div>
+</body>
+</html>

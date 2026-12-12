@@ -1,0 +1,264 @@
+{
+    "settings": {
+        "right_handed": false,
+        "reverse_depth": true,
+        "frustum_culling": true,
+        "occlusion_culling": true,
+        "occlusion_culling_bias": 0.002,
+        "cluster_geometry": true,
+        "cluster_error_pixels": 1.0,
+        "lod_enabled": true,
+        "lod_count": 4,
+        "lod_bias": 1.0,
+        "lod_distances": [
+            30.0,
+            90.0,
+            250.0
+        ],
+        "shadows": true,
+        "shadow_map_size": 2048,
+        "num_cascades": 4,
+        "shadow_distance": 380.0,
+        "shadow_cascade_lambda": 0.85,
+        "shadow_normal_bias": 1.5,
+        "shadow_fade_fraction": 0.15,
+        "shadow_filter_radius": 0.75,
+        "sun_angular_diameter": 0.53,
+        "shadow_lod_bias": 1.0,
+        "shadow_debug_mode": 0,
+        "depth_bias": [
+            0.0,
+            0.0,
+            -6.2
+        ],
+        "hdr": true,
+        "linear_color": true,
+        "render_scale": 1.0,
+        "ssao": false,
+        "gtao": true,
+        "gtao_radius": 0.85,
+        "gtao_falloff": 0.62,
+        "gtao_intensity": 1.15,
+        "gtao_power": 1.4,
+        "gtao_slices": 3,
+        "gtao_steps": 3,
+        "gtao_multi_bounce": true,
+        "gtao_bent_normals": true,
+        "forward_plus": true,
+        "fxaa": false,
+        "taa": true,
+        "cas_sharpening": true,
+        "cas_sharpness": 0.55,
+        "ssr": true,
+        "tonemapping": true,
+        "bloom": true,
+        "bloom_strength": 0.45,
+        "bloom_range": 1.0,
+        "motion_blur": false,
+        "color_grading": true,
+        "color_grading_lift_r": 0.0,
+        "color_grading_lift_g": 0.002,
+        "color_grading_lift_b": 0.01,
+        "color_grading_gamma_r": 1.0,
+        "color_grading_gamma_g": 1.0,
+        "color_grading_gamma_b": 1.01,
+        "color_grading_gain_r": 1.04,
+        "color_grading_gain_g": 1.0,
+        "color_grading_gain_b": 1.02,
+        "color_grading_saturation": 1.08,
+        "color_grading_contrast": 1.05,
+        "color_grading_intensity": 0.75,
+        "IBL": true,
+        "IBL_intensity": 1.05,
+        "skybox_path": "Skybox/dusk.hdr",
+        "fog": true,
+        "fog_start": 450.0,
+        "fog_density": 0.00042,
+        "render_mode": 0,
+        "use_Disney_PBR": true,
+        "physical_point_falloff": false,
+        "draw_grid": false,
+        "draw_aabbs": false,
+        "pipeline_script": "Scripts/Pipeline/city_pipeline.lua"
+    },
+    "sources": [
+        {
+            "path": "../Models/City/hero_prism_monument.pemesh"
+        }
+    ],
+    "meshes": [
+        {
+            "source": 0,
+            "source_mesh": 0
+        }
+    ],
+    "nodes": [
+        {
+            "name": "HeroPrismMonument",
+            "parent": -1,
+            "local_matrix": [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.22,
+                0.0,
+                1.0
+            ],
+            "component_flags": 0,
+            "mesh_refs": [
+                0
+            ]
+        },
+        {
+            "name": "Camera_0",
+            "parent": -1,
+            "local_matrix": [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                12.0,
+                220.0,
+                1.0
+            ],
+            "component_flags": 8,
+            "camera": {
+                "projection": "perspective",
+                "fovx": 1.2,
+                "near_plane": 0.5,
+                "far_plane": 4500.0,
+                "speed": 45.0,
+                "euler": [
+                    -0.084414,
+                    3.141593,
+                    0.0
+                ]
+            }
+        },
+        {
+            "name": "Sun",
+            "parent": -1,
+            "local_matrix": [
+                -0.354922,
+                -0.558258,
+                -0.749919,
+                0.0,
+                -0.558258,
+                0.769985,
+                -0.308984,
+                0.0,
+                0.749919,
+                0.308984,
+                -0.584937,
+                0.0,
+                0.0,
+                120.0,
+                0.0,
+                1.0
+            ],
+            "component_flags": 2,
+            "light": {
+                "type": "directional",
+                "color": [
+                    1.0,
+                    0.72,
+                    0.44,
+                    3.8
+                ]
+            }
+        },
+        {
+            "name": "Scene Settings",
+            "parent": -1,
+            "local_matrix": [
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                1.0
+            ],
+            "component_flags": 16384
+        }
+    ],
+    "lights": [
+        {
+            "type": "directional",
+            "color": [
+                1.0,
+                0.72,
+                0.44,
+                3.8
+            ],
+            "position": [
+                0.0,
+                120.0,
+                0.0,
+                0.0
+            ],
+            "rotation": [
+                -0.339128,
+                0.82308,
+                0.0,
+                0.455556
+            ],
+            "name": "Sun"
+        }
+    ],
+    "cameras": [
+        {
+            "name": "Camera_0",
+            "position": [
+                0.0,
+                12.0,
+                220.0
+            ],
+            "euler": [
+                -0.084414,
+                3.141593,
+                0.0
+            ],
+            "fovx": 1.2,
+            "projection": "perspective",
+            "near_plane": 0.5,
+            "far_plane": 4500.0,
+            "speed": 45.0,
+            "node_index": 1
+        }
+    ],
+    "active_camera": 0,
+    "scene_scripts": {
+        "on_play": [
+            "Assets/Scripts/city_controller.lua"
+        ]
+    }
+}
