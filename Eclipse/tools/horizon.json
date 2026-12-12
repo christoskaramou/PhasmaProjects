@@ -1,0 +1,263 @@
+[
+  {
+    "name": "Horizon_Slate0",
+    "mesh": "horizon/Slate0.pemesh",
+    "color": [
+      0.14,
+      0.15,
+      0.19
+    ],
+    "rough": 0.98,
+    "emission": [
+      0.054,
+      0.07,
+      0.106
+    ],
+    "motion": "sky"
+  },
+  {
+    "name": "Horizon_Firn0",
+    "mesh": "horizon/Firn0.pemesh",
+    "color": [
+      0.64,
+      0.67,
+      0.71
+    ],
+    "rough": 0.98,
+    "emission": [
+      0.054,
+      0.07,
+      0.106
+    ],
+    "motion": "sky"
+  },
+  {
+    "name": "Horizon_Slate1",
+    "mesh": "horizon/Slate1.pemesh",
+    "color": [
+      0.1078,
+      0.11549999999999999,
+      0.1463
+    ],
+    "rough": 0.98,
+    "emission": [
+      0.1134,
+      0.14700000000000002,
+      0.2226
+    ],
+    "motion": "sky"
+  },
+  {
+    "name": "Horizon_Firn1",
+    "mesh": "horizon/Firn1.pemesh",
+    "color": [
+      0.4928,
+      0.5159,
+      0.5467
+    ],
+    "rough": 0.98,
+    "emission": [
+      0.1134,
+      0.14700000000000002,
+      0.2226
+    ],
+    "motion": "sky"
+  },
+  {
+    "name": "Horizon_Slate2",
+    "mesh": "horizon/Slate2.pemesh",
+    "color": [
+      0.07560000000000001,
+      0.081,
+      0.10260000000000001
+    ],
+    "rough": 0.98,
+    "emission": [
+      0.2052,
+      0.266,
+      0.4028
+    ],
+    "motion": "sky"
+  },
+  {
+    "name": "Horizon_Firn2",
+    "mesh": "horizon/Firn2.pemesh",
+    "color": [
+      0.3456,
+      0.36180000000000007,
+      0.3834
+    ],
+    "rough": 0.98,
+    "emission": [
+      0.2052,
+      0.266,
+      0.4028
+    ],
+    "motion": "sky"
+  },
+  {
+    "name": "Horizon_CloudSea",
+    "mesh": "horizon/CloudSea.pemesh",
+    "color": [
+      0.36,
+      0.32,
+      0.31
+    ],
+    "rough": 0.98,
+    "emission": [
+      0.33,
+      0.32,
+      0.39
+    ],
+    "motion": "sky"
+  },
+  {
+    "name": "Horizon_Basalt",
+    "mesh": "horizon/Basalt.pemesh",
+    "color": [
+      0.23,
+      0.21,
+      0.23
+    ],
+    "rough": 0.98,
+    "emission": [
+      0.098,
+      0.117,
+      0.17
+    ],
+    "motion": "sky"
+  },
+  {
+    "name": "Horizon_Falls",
+    "mesh": "horizon/Falls.pemesh",
+    "color": [
+      0.12,
+      0.16,
+      0.23
+    ],
+    "rough": 0.98,
+    "emission": [
+      0.29,
+      0.35,
+      0.46
+    ],
+    "motion": "waterfall"
+  },
+  {
+    "name": "Horizon_Air",
+    "mesh": "horizon/Air.pemesh",
+    "color": [
+      0,
+      0,
+      0
+    ],
+    "rough": 0.98,
+    "emission": [
+      2.8,
+      2.1,
+      1.8
+    ],
+    "motion": "sky",
+    "texture": "horizon/air.png"
+  },
+  {
+    "name": "Horizon_Stars",
+    "mesh": "horizon/Stars.pemesh",
+    "color": [
+      0,
+      0,
+      0
+    ],
+    "rough": 0.98,
+    "emission": [
+      2.8,
+      3.4,
+      5
+    ],
+    "motion": "glow"
+  },
+  {
+    "name": "Horizon_Helios",
+    "mesh": "horizon/Helios.pemesh",
+    "color": [
+      0,
+      0,
+      0
+    ],
+    "rough": 0.98,
+    "emission": [
+      16,
+      8.2,
+      2.7
+    ],
+    "motion": "sun",
+    "pos": [
+      0,
+      199.5,
+      -500
+    ]
+  },
+  {
+    "name": "Horizon_Selene",
+    "mesh": "horizon/Selene.pemesh",
+    "color": [
+      0,
+      0,
+      0
+    ],
+    "rough": 0.98,
+    "emission": [
+      0,
+      0,
+      0
+    ],
+    "motion": "moon",
+    "pos": [
+      0.0,
+      152.34,
+      -374.24
+    ]
+  },
+  {
+    "name": "Horizon_Plumes0",
+    "mesh": "horizon/Plumes0.pemesh",
+    "color": [
+      0,
+      0,
+      0
+    ],
+    "rough": 0.98,
+    "emission": [
+      8,
+      4.6,
+      1.8
+    ],
+    "motion": "corona",
+    "pos": [
+      0,
+      199.5,
+      -500
+    ]
+  },
+  {
+    "name": "Horizon_Plumes1",
+    "mesh": "horizon/Plumes1.pemesh",
+    "color": [
+      0,
+      0,
+      0
+    ],
+    "rough": 0.98,
+    "emission": [
+      1.9,
+      1.3,
+      0.77
+    ],
+    "motion": "corona",
+    "pos": [
+      0,
+      199.5,
+      -500
+    ]
+  }
+]

@@ -1,0 +1,2918 @@
+{
+ "nodes": [
+  {
+   "name": "Observer",
+   "parent": -1,
+   "component_flags": 8,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0.0,
+    2.0,
+    49.0,
+    1
+   ],
+   "camera": {
+    "projection": "perspective",
+    "fovx": 1.45,
+    "near_plane": 0.1,
+    "far_plane": 1600.0,
+    "speed": 5.0,
+    "euler": [
+     0.0,
+     3.141593,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "Scene Settings",
+   "parent": -1,
+   "component_flags": 16384,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "Helios",
+   "parent": -1,
+   "component_flags": 2,
+   "local_matrix": [
+    -1,
+    0,
+    0,
+    0,
+    0,
+    0.93633,
+    0.35112,
+    0,
+    0,
+    0.35112,
+    -0.93633,
+    0,
+    0,
+    20,
+    -50,
+    1
+   ],
+   "light": {
+    "type": "directional",
+    "color": [
+     1,
+     0.76,
+     0.46,
+     5.0
+    ]
+   }
+  },
+  {
+   "name": "Heart",
+   "parent": -1,
+   "component_flags": 2,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    10,
+    5,
+    1
+   ],
+   "light": {
+    "type": "point",
+    "color": [
+     1,
+     0.48,
+     0.12,
+     1
+    ],
+    "radius": 23
+   }
+  },
+  {
+   "name": "Threshold",
+   "parent": -1,
+   "component_flags": 2,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    5,
+    34,
+    1
+   ],
+   "light": {
+    "type": "point",
+    "color": [
+     1,
+     0.56,
+     0.2,
+     9
+    ],
+    "radius": 13
+   }
+  },
+  {
+   "name": "Vigil",
+   "parent": -1,
+   "component_flags": 2,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    4,
+    46,
+    1
+   ],
+   "light": {
+    "type": "point",
+    "color": [
+     1,
+     0.62,
+     0.27,
+     7
+    ],
+    "radius": 10
+   }
+  },
+  {
+   "name": "Lunar fill",
+   "parent": -1,
+   "component_flags": 2,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    -9,
+    15,
+    12,
+    1
+   ],
+   "light": {
+    "type": "point",
+    "color": [
+     0.34,
+     0.57,
+     1,
+     4
+    ],
+    "radius": 32
+   }
+  },
+  {
+   "name": "Rim",
+   "parent": -1,
+   "component_flags": 2,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    12,
+    18,
+    -6,
+    1
+   ],
+   "light": {
+    "type": "point",
+    "color": [
+     1,
+     0.68,
+     0.34,
+     3
+    ],
+    "radius": 32
+   }
+  },
+  {
+   "name": "Portico_doorL_bronze",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    5,
+    30,
+    1
+   ],
+   "mesh_refs": [
+    0
+   ]
+  },
+  {
+   "name": "Portico_doorL_patina",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    5,
+    30,
+    1
+   ],
+   "mesh_refs": [
+    1
+   ]
+  },
+  {
+   "name": "Portico_doorL_gold",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    5,
+    30,
+    1
+   ],
+   "mesh_refs": [
+    2
+   ]
+  },
+  {
+   "name": "Portico_doorL_fire",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    5,
+    30,
+    1
+   ],
+   "mesh_refs": [
+    3
+   ]
+  },
+  {
+   "name": "Portico_doorL_basalt",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    5,
+    30,
+    1
+   ],
+   "mesh_refs": [
+    4
+   ]
+  },
+  {
+   "name": "Portico_doorR_bronze",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    5,
+    30,
+    1
+   ],
+   "mesh_refs": [
+    5
+   ]
+  },
+  {
+   "name": "Portico_doorR_patina",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    5,
+    30,
+    1
+   ],
+   "mesh_refs": [
+    6
+   ]
+  },
+  {
+   "name": "Portico_doorR_gold",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    5,
+    30,
+    1
+   ],
+   "mesh_refs": [
+    7
+   ]
+  },
+  {
+   "name": "Portico_doorR_fire",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    5,
+    30,
+    1
+   ],
+   "mesh_refs": [
+    8
+   ]
+  },
+  {
+   "name": "Portico_doorR_basalt",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    5,
+    30,
+    1
+   ],
+   "mesh_refs": [
+    9
+   ]
+  },
+  {
+   "name": "Portico_Hall_basalt",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    10
+   ]
+  },
+  {
+   "name": "Portico_Hall_ivory",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    11
+   ]
+  },
+  {
+   "name": "Portico_Hall_gold",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    12
+   ]
+  },
+  {
+   "name": "Portico_Hall_fire",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    13
+   ]
+  },
+  {
+   "name": "Portico_Paving_basalt",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    14
+   ]
+  },
+  {
+   "name": "Portico_Paving_tile",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    15
+   ]
+  },
+  {
+   "name": "Portico_Paving_water",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    16
+   ]
+  },
+  {
+   "name": "Portico_Paving_ivory",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    17
+   ]
+  },
+  {
+   "name": "Portico_Paving_gold",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    18
+   ]
+  },
+  {
+   "name": "Portico_Paving_lumen",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    19
+   ]
+  },
+  {
+   "name": "Portico_Paving_bronze",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    20
+   ]
+  },
+  {
+   "name": "Portico_Stoa_ivory",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    21
+   ]
+  },
+  {
+   "name": "Portico_Stoa_gold",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    22
+   ]
+  },
+  {
+   "name": "Portico_Stoa_basalt",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    23
+   ]
+  },
+  {
+   "name": "Portico_Stoa_bronze",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    24
+   ]
+  },
+  {
+   "name": "Portico_Stoa_fire",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    25
+   ]
+  },
+  {
+   "name": "Portico_Crags_ivory",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    26
+   ]
+  },
+  {
+   "name": "Portico_Crags_bronze",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    27
+   ]
+  },
+  {
+   "name": "Portico_Crags_basalt",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    28
+   ]
+  },
+  {
+   "name": "Portico_Crags_cliff",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    29
+   ]
+  },
+  {
+   "name": "Orrery_Dial0_bronze",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    12,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    30
+   ]
+  },
+  {
+   "name": "Orrery_Dial0_night",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    12,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    31
+   ]
+  },
+  {
+   "name": "Orrery_Dial0_gold",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    12,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    32
+   ]
+  },
+  {
+   "name": "Orrery_Dial0_fire",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    12,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    33
+   ]
+  },
+  {
+   "name": "Orrery_Dial1_bronze",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    12,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    34
+   ]
+  },
+  {
+   "name": "Orrery_Dial1_night",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    12,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    35
+   ]
+  },
+  {
+   "name": "Orrery_Dial1_gold",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    12,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    36
+   ]
+  },
+  {
+   "name": "Orrery_Dial1_fire",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    12,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    37
+   ]
+  },
+  {
+   "name": "Orrery_Dial2_bronze",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    12,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    38
+   ]
+  },
+  {
+   "name": "Orrery_Dial2_night",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    12,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    39
+   ]
+  },
+  {
+   "name": "Orrery_Dial2_gold",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    12,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    40
+   ]
+  },
+  {
+   "name": "Orrery_Dial2_fire",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    12,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    41
+   ]
+  },
+  {
+   "name": "Orrery_Dial3_bronze",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    12,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    42
+   ]
+  },
+  {
+   "name": "Orrery_Dial3_night",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    12,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    43
+   ]
+  },
+  {
+   "name": "Orrery_Dial3_gold",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    12,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    44
+   ]
+  },
+  {
+   "name": "Orrery_Dial3_fire",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    12,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    45
+   ]
+  },
+  {
+   "name": "Orrery_Dial4_bronze",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    12,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    46
+   ]
+  },
+  {
+   "name": "Orrery_Dial4_night",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    12,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    47
+   ]
+  },
+  {
+   "name": "Orrery_Dial4_gold",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    12,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    48
+   ]
+  },
+  {
+   "name": "Orrery_Dial4_fire",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    12,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    49
+   ]
+  },
+  {
+   "name": "Orrery_Dial5_bronze",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    12,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    50
+   ]
+  },
+  {
+   "name": "Orrery_Dial5_night",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    12,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    51
+   ]
+  },
+  {
+   "name": "Orrery_Dial5_gold",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    12,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    52
+   ]
+  },
+  {
+   "name": "Orrery_Dial5_fire",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    12,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    53
+   ]
+  },
+  {
+   "name": "Orrery_Dial6_bronze",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    12,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    54
+   ]
+  },
+  {
+   "name": "Orrery_Dial6_night",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    12,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    55
+   ]
+  },
+  {
+   "name": "Orrery_Dial6_gold",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    12,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    56
+   ]
+  },
+  {
+   "name": "Orrery_Dial6_fire",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    12,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    57
+   ]
+  },
+  {
+   "name": "Orrery_Yoke_bronze",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    58
+   ]
+  },
+  {
+   "name": "Orrery_Yoke_night",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    59
+   ]
+  },
+  {
+   "name": "Orrery_Yoke_gold",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    60
+   ]
+  },
+  {
+   "name": "Orrery_Yoke_fire",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    61
+   ]
+  },
+  {
+   "name": "Orrery_Yoke_ivory",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    62
+   ]
+  },
+  {
+   "name": "Orrery_Pulse_fire",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1.2,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    63
+   ]
+  },
+  {
+   "name": "Horizon_Slate0",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    64
+   ]
+  },
+  {
+   "name": "Horizon_Firn0",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    65
+   ]
+  },
+  {
+   "name": "Horizon_Slate1",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    66
+   ]
+  },
+  {
+   "name": "Horizon_Firn1",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    67
+   ]
+  },
+  {
+   "name": "Horizon_Slate2",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    68
+   ]
+  },
+  {
+   "name": "Horizon_Firn2",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    69
+   ]
+  },
+  {
+   "name": "Horizon_CloudSea",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    70
+   ]
+  },
+  {
+   "name": "Horizon_Basalt",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    71
+   ]
+  },
+  {
+   "name": "Horizon_Falls",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    72
+   ]
+  },
+  {
+   "name": "Horizon_Air",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    73
+   ]
+  },
+  {
+   "name": "Horizon_Stars",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "mesh_refs": [
+    74
+   ]
+  },
+  {
+   "name": "Horizon_Helios",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    199.5,
+    -500,
+    1
+   ],
+   "mesh_refs": [
+    75
+   ]
+  },
+  {
+   "name": "Horizon_Selene",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0.0,
+    152.34,
+    -374.24,
+    1
+   ],
+   "mesh_refs": [
+    76
+   ]
+  },
+  {
+   "name": "Horizon_Plumes0",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    199.5,
+    -500,
+    1
+   ],
+   "mesh_refs": [
+    77
+   ]
+  },
+  {
+   "name": "Horizon_Plumes1",
+   "parent": -1,
+   "component_flags": 0,
+   "local_matrix": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    199.5,
+    -500,
+    1
+   ],
+   "mesh_refs": [
+    78
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "path": "../Objects/portico/Portico_doorL_bronze.pemesh"
+  },
+  {
+   "path": "../Objects/portico/Portico_doorL_patina.pemesh"
+  },
+  {
+   "path": "../Objects/portico/Portico_doorL_gold.pemesh"
+  },
+  {
+   "path": "../Objects/portico/Portico_doorL_fire.pemesh"
+  },
+  {
+   "path": "../Objects/portico/Portico_doorL_basalt.pemesh"
+  },
+  {
+   "path": "../Objects/portico/Portico_doorR_bronze.pemesh"
+  },
+  {
+   "path": "../Objects/portico/Portico_doorR_patina.pemesh"
+  },
+  {
+   "path": "../Objects/portico/Portico_doorR_gold.pemesh"
+  },
+  {
+   "path": "../Objects/portico/Portico_doorR_fire.pemesh"
+  },
+  {
+   "path": "../Objects/portico/Portico_doorR_basalt.pemesh"
+  },
+  {
+   "path": "../Objects/portico/Portico_Hall_basalt.pemesh"
+  },
+  {
+   "path": "../Objects/portico/Portico_Hall_ivory.pemesh"
+  },
+  {
+   "path": "../Objects/portico/Portico_Hall_gold.pemesh"
+  },
+  {
+   "path": "../Objects/portico/Portico_Hall_fire.pemesh"
+  },
+  {
+   "path": "../Objects/portico/Portico_Paving_basalt.pemesh"
+  },
+  {
+   "path": "../Objects/portico/Portico_Paving_tile.pemesh"
+  },
+  {
+   "path": "../Objects/portico/Portico_Paving_water.pemesh"
+  },
+  {
+   "path": "../Objects/portico/Portico_Paving_ivory.pemesh"
+  },
+  {
+   "path": "../Objects/portico/Portico_Paving_gold.pemesh"
+  },
+  {
+   "path": "../Objects/portico/Portico_Paving_lumen.pemesh"
+  },
+  {
+   "path": "../Objects/portico/Portico_Paving_bronze.pemesh"
+  },
+  {
+   "path": "../Objects/portico/Portico_Stoa_ivory.pemesh"
+  },
+  {
+   "path": "../Objects/portico/Portico_Stoa_gold.pemesh"
+  },
+  {
+   "path": "../Objects/portico/Portico_Stoa_basalt.pemesh"
+  },
+  {
+   "path": "../Objects/portico/Portico_Stoa_bronze.pemesh"
+  },
+  {
+   "path": "../Objects/portico/Portico_Stoa_fire.pemesh"
+  },
+  {
+   "path": "../Objects/portico/Portico_Crags_ivory.pemesh"
+  },
+  {
+   "path": "../Objects/portico/Portico_Crags_bronze.pemesh"
+  },
+  {
+   "path": "../Objects/portico/Portico_Crags_basalt.pemesh"
+  },
+  {
+   "path": "../Objects/portico/Portico_Crags_cliff.pemesh"
+  },
+  {
+   "path": "../Objects/orrery/Orrery_Dial0_bronze.pemesh"
+  },
+  {
+   "path": "../Objects/orrery/Orrery_Dial0_night.pemesh"
+  },
+  {
+   "path": "../Objects/orrery/Orrery_Dial0_gold.pemesh"
+  },
+  {
+   "path": "../Objects/orrery/Orrery_Dial0_fire.pemesh"
+  },
+  {
+   "path": "../Objects/orrery/Orrery_Dial1_bronze.pemesh"
+  },
+  {
+   "path": "../Objects/orrery/Orrery_Dial1_night.pemesh"
+  },
+  {
+   "path": "../Objects/orrery/Orrery_Dial1_gold.pemesh"
+  },
+  {
+   "path": "../Objects/orrery/Orrery_Dial1_fire.pemesh"
+  },
+  {
+   "path": "../Objects/orrery/Orrery_Dial2_bronze.pemesh"
+  },
+  {
+   "path": "../Objects/orrery/Orrery_Dial2_night.pemesh"
+  },
+  {
+   "path": "../Objects/orrery/Orrery_Dial2_gold.pemesh"
+  },
+  {
+   "path": "../Objects/orrery/Orrery_Dial2_fire.pemesh"
+  },
+  {
+   "path": "../Objects/orrery/Orrery_Dial3_bronze.pemesh"
+  },
+  {
+   "path": "../Objects/orrery/Orrery_Dial3_night.pemesh"
+  },
+  {
+   "path": "../Objects/orrery/Orrery_Dial3_gold.pemesh"
+  },
+  {
+   "path": "../Objects/orrery/Orrery_Dial3_fire.pemesh"
+  },
+  {
+   "path": "../Objects/orrery/Orrery_Dial4_bronze.pemesh"
+  },
+  {
+   "path": "../Objects/orrery/Orrery_Dial4_night.pemesh"
+  },
+  {
+   "path": "../Objects/orrery/Orrery_Dial4_gold.pemesh"
+  },
+  {
+   "path": "../Objects/orrery/Orrery_Dial4_fire.pemesh"
+  },
+  {
+   "path": "../Objects/orrery/Orrery_Dial5_bronze.pemesh"
+  },
+  {
+   "path": "../Objects/orrery/Orrery_Dial5_night.pemesh"
+  },
+  {
+   "path": "../Objects/orrery/Orrery_Dial5_gold.pemesh"
+  },
+  {
+   "path": "../Objects/orrery/Orrery_Dial5_fire.pemesh"
+  },
+  {
+   "path": "../Objects/orrery/Orrery_Dial6_bronze.pemesh"
+  },
+  {
+   "path": "../Objects/orrery/Orrery_Dial6_night.pemesh"
+  },
+  {
+   "path": "../Objects/orrery/Orrery_Dial6_gold.pemesh"
+  },
+  {
+   "path": "../Objects/orrery/Orrery_Dial6_fire.pemesh"
+  },
+  {
+   "path": "../Objects/orrery/Orrery_Yoke_bronze.pemesh"
+  },
+  {
+   "path": "../Objects/orrery/Orrery_Yoke_night.pemesh"
+  },
+  {
+   "path": "../Objects/orrery/Orrery_Yoke_gold.pemesh"
+  },
+  {
+   "path": "../Objects/orrery/Orrery_Yoke_fire.pemesh"
+  },
+  {
+   "path": "../Objects/orrery/Orrery_Yoke_ivory.pemesh"
+  },
+  {
+   "path": "../Objects/orrery/Orrery_Pulse_fire.pemesh"
+  },
+  {
+   "path": "../Objects/horizon/Slate0.pemesh"
+  },
+  {
+   "path": "../Objects/horizon/Firn0.pemesh"
+  },
+  {
+   "path": "../Objects/horizon/Slate1.pemesh"
+  },
+  {
+   "path": "../Objects/horizon/Firn1.pemesh"
+  },
+  {
+   "path": "../Objects/horizon/Slate2.pemesh"
+  },
+  {
+   "path": "../Objects/horizon/Firn2.pemesh"
+  },
+  {
+   "path": "../Objects/horizon/CloudSea.pemesh"
+  },
+  {
+   "path": "../Objects/horizon/Basalt.pemesh"
+  },
+  {
+   "path": "../Objects/horizon/Falls.pemesh"
+  },
+  {
+   "path": "../Objects/horizon/Air.pemesh"
+  },
+  {
+   "path": "../Objects/horizon/Stars.pemesh"
+  },
+  {
+   "path": "../Objects/horizon/Helios.pemesh"
+  },
+  {
+   "path": "../Objects/horizon/Selene.pemesh"
+  },
+  {
+   "path": "../Objects/horizon/Plumes0.pemesh"
+  },
+  {
+   "path": "../Objects/horizon/Plumes1.pemesh"
+  }
+ ],
+ "meshes": [
+  {
+   "source": 0,
+   "source_mesh": 0
+  },
+  {
+   "source": 1,
+   "source_mesh": 0
+  },
+  {
+   "source": 2,
+   "source_mesh": 0
+  },
+  {
+   "source": 3,
+   "source_mesh": 0
+  },
+  {
+   "source": 4,
+   "source_mesh": 0
+  },
+  {
+   "source": 5,
+   "source_mesh": 0
+  },
+  {
+   "source": 6,
+   "source_mesh": 0
+  },
+  {
+   "source": 7,
+   "source_mesh": 0
+  },
+  {
+   "source": 8,
+   "source_mesh": 0
+  },
+  {
+   "source": 9,
+   "source_mesh": 0
+  },
+  {
+   "source": 10,
+   "source_mesh": 0
+  },
+  {
+   "source": 11,
+   "source_mesh": 0
+  },
+  {
+   "source": 12,
+   "source_mesh": 0
+  },
+  {
+   "source": 13,
+   "source_mesh": 0
+  },
+  {
+   "source": 14,
+   "source_mesh": 0
+  },
+  {
+   "source": 15,
+   "source_mesh": 0
+  },
+  {
+   "source": 16,
+   "source_mesh": 0
+  },
+  {
+   "source": 17,
+   "source_mesh": 0
+  },
+  {
+   "source": 18,
+   "source_mesh": 0
+  },
+  {
+   "source": 19,
+   "source_mesh": 0
+  },
+  {
+   "source": 20,
+   "source_mesh": 0
+  },
+  {
+   "source": 21,
+   "source_mesh": 0
+  },
+  {
+   "source": 22,
+   "source_mesh": 0
+  },
+  {
+   "source": 23,
+   "source_mesh": 0
+  },
+  {
+   "source": 24,
+   "source_mesh": 0
+  },
+  {
+   "source": 25,
+   "source_mesh": 0
+  },
+  {
+   "source": 26,
+   "source_mesh": 0
+  },
+  {
+   "source": 27,
+   "source_mesh": 0
+  },
+  {
+   "source": 28,
+   "source_mesh": 0
+  },
+  {
+   "source": 29,
+   "source_mesh": 0
+  },
+  {
+   "source": 30,
+   "source_mesh": 0
+  },
+  {
+   "source": 31,
+   "source_mesh": 0
+  },
+  {
+   "source": 32,
+   "source_mesh": 0
+  },
+  {
+   "source": 33,
+   "source_mesh": 0
+  },
+  {
+   "source": 34,
+   "source_mesh": 0
+  },
+  {
+   "source": 35,
+   "source_mesh": 0
+  },
+  {
+   "source": 36,
+   "source_mesh": 0
+  },
+  {
+   "source": 37,
+   "source_mesh": 0
+  },
+  {
+   "source": 38,
+   "source_mesh": 0
+  },
+  {
+   "source": 39,
+   "source_mesh": 0
+  },
+  {
+   "source": 40,
+   "source_mesh": 0
+  },
+  {
+   "source": 41,
+   "source_mesh": 0
+  },
+  {
+   "source": 42,
+   "source_mesh": 0
+  },
+  {
+   "source": 43,
+   "source_mesh": 0
+  },
+  {
+   "source": 44,
+   "source_mesh": 0
+  },
+  {
+   "source": 45,
+   "source_mesh": 0
+  },
+  {
+   "source": 46,
+   "source_mesh": 0
+  },
+  {
+   "source": 47,
+   "source_mesh": 0
+  },
+  {
+   "source": 48,
+   "source_mesh": 0
+  },
+  {
+   "source": 49,
+   "source_mesh": 0
+  },
+  {
+   "source": 50,
+   "source_mesh": 0
+  },
+  {
+   "source": 51,
+   "source_mesh": 0
+  },
+  {
+   "source": 52,
+   "source_mesh": 0
+  },
+  {
+   "source": 53,
+   "source_mesh": 0
+  },
+  {
+   "source": 54,
+   "source_mesh": 0
+  },
+  {
+   "source": 55,
+   "source_mesh": 0
+  },
+  {
+   "source": 56,
+   "source_mesh": 0
+  },
+  {
+   "source": 57,
+   "source_mesh": 0
+  },
+  {
+   "source": 58,
+   "source_mesh": 0
+  },
+  {
+   "source": 59,
+   "source_mesh": 0
+  },
+  {
+   "source": 60,
+   "source_mesh": 0
+  },
+  {
+   "source": 61,
+   "source_mesh": 0
+  },
+  {
+   "source": 62,
+   "source_mesh": 0
+  },
+  {
+   "source": 63,
+   "source_mesh": 0
+  },
+  {
+   "source": 64,
+   "source_mesh": 0
+  },
+  {
+   "source": 65,
+   "source_mesh": 0
+  },
+  {
+   "source": 66,
+   "source_mesh": 0
+  },
+  {
+   "source": 67,
+   "source_mesh": 0
+  },
+  {
+   "source": 68,
+   "source_mesh": 0
+  },
+  {
+   "source": 69,
+   "source_mesh": 0
+  },
+  {
+   "source": 70,
+   "source_mesh": 0
+  },
+  {
+   "source": 71,
+   "source_mesh": 0
+  },
+  {
+   "source": 72,
+   "source_mesh": 0
+  },
+  {
+   "source": 73,
+   "source_mesh": 0,
+   "lod_enabled": false
+  },
+  {
+   "source": 74,
+   "source_mesh": 0
+  },
+  {
+   "source": 75,
+   "source_mesh": 0
+  },
+  {
+   "source": 76,
+   "source_mesh": 0
+  },
+  {
+   "source": 77,
+   "source_mesh": 0
+  },
+  {
+   "source": 78,
+   "source_mesh": 0
+  }
+ ],
+ "lights": [],
+ "active_camera": 0,
+ "cameras": [
+  {
+   "projection": "perspective",
+   "fovx": 1.45,
+   "near_plane": 0.1,
+   "far_plane": 1600.0,
+   "speed": 5.0,
+   "euler": [
+    0.0,
+    3.141593,
+    0.0
+   ],
+   "name": "Observer",
+   "position": [
+    0.0,
+    2.0,
+    49.0
+   ],
+   "node_index": 0
+  }
+ ],
+ "scene_scripts": {
+  "on_play": [
+   "Assets/Scripts/eclipse.lua"
+  ]
+ },
+ "settings": {
+  "hdr": true,
+  "taa": true,
+  "fxaa": true,
+  "cas_sharpening": true,
+  "cas_sharpness": 0.25,
+  "bloom": true,
+  "bloom_strength": 0.65,
+  "bloom_range": 1.6,
+  "tonemapping": true,
+  "shadows": true,
+  "shadow_distance": 95.0,
+  "gtao": true,
+  "ssao": false,
+  "ssr": true,
+  "global_illumination": false,
+  "fog": false,
+  "motion_blur": false
+ }
+}

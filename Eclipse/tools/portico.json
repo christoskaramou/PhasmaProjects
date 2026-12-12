@@ -1,0 +1,430 @@
+[
+  {
+    "name": "Portico_doorL_bronze",
+    "mesh": "portico/Portico_doorL_bronze.pemesh",
+    "color": [
+      0.42,
+      0.19,
+      0.075
+    ],
+    "metal": 0.82,
+    "rough": 0.33,
+    "motion": "doorL",
+    "pos": [
+      0,
+      5,
+      30
+    ]
+  },
+  {
+    "name": "Portico_doorL_patina",
+    "mesh": "portico/Portico_doorL_patina.pemesh",
+    "color": [
+      0.06,
+      0.155,
+      0.15
+    ],
+    "metal": 0.66,
+    "rough": 0.35,
+    "motion": "doorL",
+    "pos": [
+      0,
+      5,
+      30
+    ]
+  },
+  {
+    "name": "Portico_doorL_gold",
+    "mesh": "portico/Portico_doorL_gold.pemesh",
+    "color": [
+      0.96,
+      0.57,
+      0.17
+    ],
+    "metal": 0.9,
+    "rough": 0.2,
+    "motion": "doorL",
+    "pos": [
+      0,
+      5,
+      30
+    ]
+  },
+  {
+    "name": "Portico_doorL_fire",
+    "mesh": "portico/Portico_doorL_fire.pemesh",
+    "color": [
+      1,
+      0.6,
+      0.16
+    ],
+    "metal": 0.3,
+    "rough": 0.24,
+    "motion": "doorL",
+    "pos": [
+      0,
+      5,
+      30
+    ],
+    "emission": [
+      5,
+      2,
+      0.34
+    ]
+  },
+  {
+    "name": "Portico_doorL_basalt",
+    "mesh": "portico/Portico_doorL_basalt.pemesh",
+    "color": [
+      0.065,
+      0.09,
+      0.11
+    ],
+    "metal": 0.18,
+    "rough": 0.24,
+    "texture": "portico/calcite.png",
+    "motion": "doorL",
+    "pos": [
+      0,
+      5,
+      30
+    ]
+  },
+  {
+    "name": "Portico_doorR_bronze",
+    "mesh": "portico/Portico_doorR_bronze.pemesh",
+    "color": [
+      0.42,
+      0.19,
+      0.075
+    ],
+    "metal": 0.82,
+    "rough": 0.33,
+    "motion": "doorR",
+    "pos": [
+      0,
+      5,
+      30
+    ]
+  },
+  {
+    "name": "Portico_doorR_patina",
+    "mesh": "portico/Portico_doorR_patina.pemesh",
+    "color": [
+      0.06,
+      0.155,
+      0.15
+    ],
+    "metal": 0.66,
+    "rough": 0.35,
+    "motion": "doorR",
+    "pos": [
+      0,
+      5,
+      30
+    ]
+  },
+  {
+    "name": "Portico_doorR_gold",
+    "mesh": "portico/Portico_doorR_gold.pemesh",
+    "color": [
+      0.96,
+      0.57,
+      0.17
+    ],
+    "metal": 0.9,
+    "rough": 0.2,
+    "motion": "doorR",
+    "pos": [
+      0,
+      5,
+      30
+    ]
+  },
+  {
+    "name": "Portico_doorR_fire",
+    "mesh": "portico/Portico_doorR_fire.pemesh",
+    "color": [
+      1,
+      0.6,
+      0.16
+    ],
+    "metal": 0.3,
+    "rough": 0.24,
+    "motion": "doorR",
+    "pos": [
+      0,
+      5,
+      30
+    ],
+    "emission": [
+      5,
+      2,
+      0.34
+    ]
+  },
+  {
+    "name": "Portico_doorR_basalt",
+    "mesh": "portico/Portico_doorR_basalt.pemesh",
+    "color": [
+      0.065,
+      0.09,
+      0.11
+    ],
+    "metal": 0.18,
+    "rough": 0.24,
+    "texture": "portico/calcite.png",
+    "motion": "doorR",
+    "pos": [
+      0,
+      5,
+      30
+    ]
+  },
+  {
+    "name": "Portico_Hall_basalt",
+    "mesh": "portico/Portico_Hall_basalt.pemesh",
+    "color": [
+      0.065,
+      0.09,
+      0.11
+    ],
+    "metal": 0.18,
+    "rough": 0.24,
+    "texture": "portico/calcite.png"
+  },
+  {
+    "name": "Portico_Hall_ivory",
+    "mesh": "portico/Portico_Hall_ivory.pemesh",
+    "color": [
+      0.88,
+      0.8,
+      0.68
+    ],
+    "metal": 0,
+    "rough": 0.38,
+    "texture": "portico/calcite.png"
+  },
+  {
+    "name": "Portico_Hall_gold",
+    "mesh": "portico/Portico_Hall_gold.pemesh",
+    "color": [
+      0.96,
+      0.57,
+      0.17
+    ],
+    "metal": 0.9,
+    "rough": 0.2
+  },
+  {
+    "name": "Portico_Hall_fire",
+    "mesh": "portico/Portico_Hall_fire.pemesh",
+    "color": [
+      1,
+      0.6,
+      0.16
+    ],
+    "metal": 0.3,
+    "rough": 0.24,
+    "emission": [
+      5,
+      2,
+      0.34
+    ]
+  },
+  {
+    "name": "Portico_Paving_basalt",
+    "mesh": "portico/Portico_Paving_basalt.pemesh",
+    "color": [
+      0.065,
+      0.09,
+      0.11
+    ],
+    "metal": 0.18,
+    "rough": 0.24,
+    "texture": "portico/calcite.png"
+  },
+  {
+    "name": "Portico_Paving_tile",
+    "mesh": "portico/Portico_Paving_tile.pemesh",
+    "color": [
+      0.71,
+      0.66,
+      0.57
+    ],
+    "metal": 0,
+    "rough": 0.18,
+    "texture": "portico/calcite.png"
+  },
+  {
+    "name": "Portico_Paving_water",
+    "mesh": "portico/Portico_Paving_water.pemesh",
+    "color": [
+      0.024,
+      0.095,
+      0.113
+    ],
+    "metal": 0.42,
+    "rough": 0.065
+  },
+  {
+    "name": "Portico_Paving_ivory",
+    "mesh": "portico/Portico_Paving_ivory.pemesh",
+    "color": [
+      0.88,
+      0.8,
+      0.68
+    ],
+    "metal": 0,
+    "rough": 0.38,
+    "texture": "portico/calcite.png"
+  },
+  {
+    "name": "Portico_Paving_gold",
+    "mesh": "portico/Portico_Paving_gold.pemesh",
+    "color": [
+      0.96,
+      0.57,
+      0.17
+    ],
+    "metal": 0.9,
+    "rough": 0.2
+  },
+  {
+    "name": "Portico_Paving_lumen",
+    "mesh": "portico/Portico_Paving_lumen.pemesh",
+    "color": [
+      1,
+      0.55,
+      0.12
+    ],
+    "metal": 0.4,
+    "rough": 0.22,
+    "motion": "glow",
+    "emission": [
+      4,
+      1.9,
+      0.34
+    ]
+  },
+  {
+    "name": "Portico_Paving_bronze",
+    "mesh": "portico/Portico_Paving_bronze.pemesh",
+    "color": [
+      0.42,
+      0.19,
+      0.075
+    ],
+    "metal": 0.82,
+    "rough": 0.33
+  },
+  {
+    "name": "Portico_Stoa_ivory",
+    "mesh": "portico/Portico_Stoa_ivory.pemesh",
+    "color": [
+      0.88,
+      0.8,
+      0.68
+    ],
+    "metal": 0,
+    "rough": 0.38,
+    "texture": "portico/calcite.png"
+  },
+  {
+    "name": "Portico_Stoa_gold",
+    "mesh": "portico/Portico_Stoa_gold.pemesh",
+    "color": [
+      0.96,
+      0.57,
+      0.17
+    ],
+    "metal": 0.9,
+    "rough": 0.2
+  },
+  {
+    "name": "Portico_Stoa_basalt",
+    "mesh": "portico/Portico_Stoa_basalt.pemesh",
+    "color": [
+      0.065,
+      0.09,
+      0.11
+    ],
+    "metal": 0.18,
+    "rough": 0.24,
+    "texture": "portico/calcite.png"
+  },
+  {
+    "name": "Portico_Stoa_bronze",
+    "mesh": "portico/Portico_Stoa_bronze.pemesh",
+    "color": [
+      0.42,
+      0.19,
+      0.075
+    ],
+    "metal": 0.82,
+    "rough": 0.33
+  },
+  {
+    "name": "Portico_Stoa_fire",
+    "mesh": "portico/Portico_Stoa_fire.pemesh",
+    "color": [
+      1,
+      0.6,
+      0.16
+    ],
+    "metal": 0.3,
+    "rough": 0.24,
+    "emission": [
+      5,
+      2,
+      0.34
+    ]
+  },
+  {
+    "name": "Portico_Crags_ivory",
+    "mesh": "portico/Portico_Crags_ivory.pemesh",
+    "color": [
+      0.88,
+      0.8,
+      0.68
+    ],
+    "metal": 0,
+    "rough": 0.38,
+    "texture": "portico/calcite.png"
+  },
+  {
+    "name": "Portico_Crags_bronze",
+    "mesh": "portico/Portico_Crags_bronze.pemesh",
+    "color": [
+      0.42,
+      0.19,
+      0.075
+    ],
+    "metal": 0.82,
+    "rough": 0.33
+  },
+  {
+    "name": "Portico_Crags_basalt",
+    "mesh": "portico/Portico_Crags_basalt.pemesh",
+    "color": [
+      0.065,
+      0.09,
+      0.11
+    ],
+    "metal": 0.18,
+    "rough": 0.24,
+    "texture": "portico/calcite.png"
+  },
+  {
+    "name": "Portico_Crags_cliff",
+    "mesh": "portico/Portico_Crags_cliff.pemesh",
+    "color": [
+      0.155,
+      0.14,
+      0.13
+    ],
+    "metal": 0,
+    "rough": 0.83,
+    "texture": "portico/calcite.png"
+  }
+]

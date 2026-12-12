@@ -1,0 +1,628 @@
+[
+  {
+    "name": "Orrery_Dial0_bronze",
+    "mesh": "orrery/Orrery_Dial0_bronze.pemesh",
+    "color": [
+      0.46,
+      0.205,
+      0.078
+    ],
+    "metal": 0.81,
+    "rough": 0.34,
+    "motion": "ring",
+    "pos": [
+      0,
+      12,
+      0
+    ],
+    "index": 0
+  },
+  {
+    "name": "Orrery_Dial0_night",
+    "mesh": "orrery/Orrery_Dial0_night.pemesh",
+    "color": [
+      0.022,
+      0.052,
+      0.065
+    ],
+    "metal": 0.55,
+    "rough": 0.31,
+    "motion": "ring",
+    "pos": [
+      0,
+      12,
+      0
+    ],
+    "index": 0
+  },
+  {
+    "name": "Orrery_Dial0_gold",
+    "mesh": "orrery/Orrery_Dial0_gold.pemesh",
+    "color": [
+      0.98,
+      0.59,
+      0.19
+    ],
+    "metal": 0.82,
+    "rough": 0.25,
+    "motion": "ring",
+    "pos": [
+      0,
+      12,
+      0
+    ],
+    "index": 0
+  },
+  {
+    "name": "Orrery_Dial0_fire",
+    "mesh": "orrery/Orrery_Dial0_fire.pemesh",
+    "color": [
+      1,
+      0.56,
+      0.13
+    ],
+    "metal": 0.36,
+    "rough": 0.27,
+    "motion": "ring",
+    "pos": [
+      0,
+      12,
+      0
+    ],
+    "index": 0,
+    "emission": [
+      6,
+      2.52,
+      0.39
+    ]
+  },
+  {
+    "name": "Orrery_Dial1_bronze",
+    "mesh": "orrery/Orrery_Dial1_bronze.pemesh",
+    "color": [
+      0.46,
+      0.205,
+      0.078
+    ],
+    "metal": 0.81,
+    "rough": 0.34,
+    "motion": "ring",
+    "pos": [
+      0,
+      12,
+      0
+    ],
+    "index": 1
+  },
+  {
+    "name": "Orrery_Dial1_night",
+    "mesh": "orrery/Orrery_Dial1_night.pemesh",
+    "color": [
+      0.022,
+      0.052,
+      0.065
+    ],
+    "metal": 0.55,
+    "rough": 0.31,
+    "motion": "ring",
+    "pos": [
+      0,
+      12,
+      0
+    ],
+    "index": 1
+  },
+  {
+    "name": "Orrery_Dial1_gold",
+    "mesh": "orrery/Orrery_Dial1_gold.pemesh",
+    "color": [
+      0.98,
+      0.59,
+      0.19
+    ],
+    "metal": 0.82,
+    "rough": 0.25,
+    "motion": "ring",
+    "pos": [
+      0,
+      12,
+      0
+    ],
+    "index": 1
+  },
+  {
+    "name": "Orrery_Dial1_fire",
+    "mesh": "orrery/Orrery_Dial1_fire.pemesh",
+    "color": [
+      1,
+      0.56,
+      0.13
+    ],
+    "metal": 0.36,
+    "rough": 0.27,
+    "motion": "ring",
+    "pos": [
+      0,
+      12,
+      0
+    ],
+    "index": 1,
+    "emission": [
+      6,
+      2.52,
+      0.39
+    ]
+  },
+  {
+    "name": "Orrery_Dial2_bronze",
+    "mesh": "orrery/Orrery_Dial2_bronze.pemesh",
+    "color": [
+      0.46,
+      0.205,
+      0.078
+    ],
+    "metal": 0.81,
+    "rough": 0.34,
+    "motion": "ring",
+    "pos": [
+      0,
+      12,
+      0
+    ],
+    "index": 2
+  },
+  {
+    "name": "Orrery_Dial2_night",
+    "mesh": "orrery/Orrery_Dial2_night.pemesh",
+    "color": [
+      0.022,
+      0.052,
+      0.065
+    ],
+    "metal": 0.55,
+    "rough": 0.31,
+    "motion": "ring",
+    "pos": [
+      0,
+      12,
+      0
+    ],
+    "index": 2
+  },
+  {
+    "name": "Orrery_Dial2_gold",
+    "mesh": "orrery/Orrery_Dial2_gold.pemesh",
+    "color": [
+      0.98,
+      0.59,
+      0.19
+    ],
+    "metal": 0.82,
+    "rough": 0.25,
+    "motion": "ring",
+    "pos": [
+      0,
+      12,
+      0
+    ],
+    "index": 2
+  },
+  {
+    "name": "Orrery_Dial2_fire",
+    "mesh": "orrery/Orrery_Dial2_fire.pemesh",
+    "color": [
+      1,
+      0.56,
+      0.13
+    ],
+    "metal": 0.36,
+    "rough": 0.27,
+    "motion": "ring",
+    "pos": [
+      0,
+      12,
+      0
+    ],
+    "index": 2,
+    "emission": [
+      6,
+      2.52,
+      0.39
+    ]
+  },
+  {
+    "name": "Orrery_Dial3_bronze",
+    "mesh": "orrery/Orrery_Dial3_bronze.pemesh",
+    "color": [
+      0.46,
+      0.205,
+      0.078
+    ],
+    "metal": 0.81,
+    "rough": 0.34,
+    "motion": "ring",
+    "pos": [
+      0,
+      12,
+      0
+    ],
+    "index": 3
+  },
+  {
+    "name": "Orrery_Dial3_night",
+    "mesh": "orrery/Orrery_Dial3_night.pemesh",
+    "color": [
+      0.022,
+      0.052,
+      0.065
+    ],
+    "metal": 0.55,
+    "rough": 0.31,
+    "motion": "ring",
+    "pos": [
+      0,
+      12,
+      0
+    ],
+    "index": 3
+  },
+  {
+    "name": "Orrery_Dial3_gold",
+    "mesh": "orrery/Orrery_Dial3_gold.pemesh",
+    "color": [
+      0.98,
+      0.59,
+      0.19
+    ],
+    "metal": 0.82,
+    "rough": 0.25,
+    "motion": "ring",
+    "pos": [
+      0,
+      12,
+      0
+    ],
+    "index": 3
+  },
+  {
+    "name": "Orrery_Dial3_fire",
+    "mesh": "orrery/Orrery_Dial3_fire.pemesh",
+    "color": [
+      1,
+      0.56,
+      0.13
+    ],
+    "metal": 0.36,
+    "rough": 0.27,
+    "motion": "ring",
+    "pos": [
+      0,
+      12,
+      0
+    ],
+    "index": 3,
+    "emission": [
+      6,
+      2.52,
+      0.39
+    ]
+  },
+  {
+    "name": "Orrery_Dial4_bronze",
+    "mesh": "orrery/Orrery_Dial4_bronze.pemesh",
+    "color": [
+      0.46,
+      0.205,
+      0.078
+    ],
+    "metal": 0.81,
+    "rough": 0.34,
+    "motion": "ring",
+    "pos": [
+      0,
+      12,
+      0
+    ],
+    "index": 4
+  },
+  {
+    "name": "Orrery_Dial4_night",
+    "mesh": "orrery/Orrery_Dial4_night.pemesh",
+    "color": [
+      0.022,
+      0.052,
+      0.065
+    ],
+    "metal": 0.55,
+    "rough": 0.31,
+    "motion": "ring",
+    "pos": [
+      0,
+      12,
+      0
+    ],
+    "index": 4
+  },
+  {
+    "name": "Orrery_Dial4_gold",
+    "mesh": "orrery/Orrery_Dial4_gold.pemesh",
+    "color": [
+      0.98,
+      0.59,
+      0.19
+    ],
+    "metal": 0.82,
+    "rough": 0.25,
+    "motion": "ring",
+    "pos": [
+      0,
+      12,
+      0
+    ],
+    "index": 4
+  },
+  {
+    "name": "Orrery_Dial4_fire",
+    "mesh": "orrery/Orrery_Dial4_fire.pemesh",
+    "color": [
+      1,
+      0.56,
+      0.13
+    ],
+    "metal": 0.36,
+    "rough": 0.27,
+    "motion": "ring",
+    "pos": [
+      0,
+      12,
+      0
+    ],
+    "index": 4,
+    "emission": [
+      6,
+      2.52,
+      0.39
+    ]
+  },
+  {
+    "name": "Orrery_Dial5_bronze",
+    "mesh": "orrery/Orrery_Dial5_bronze.pemesh",
+    "color": [
+      0.46,
+      0.205,
+      0.078
+    ],
+    "metal": 0.81,
+    "rough": 0.34,
+    "motion": "ring",
+    "pos": [
+      0,
+      12,
+      0
+    ],
+    "index": 5
+  },
+  {
+    "name": "Orrery_Dial5_night",
+    "mesh": "orrery/Orrery_Dial5_night.pemesh",
+    "color": [
+      0.022,
+      0.052,
+      0.065
+    ],
+    "metal": 0.55,
+    "rough": 0.31,
+    "motion": "ring",
+    "pos": [
+      0,
+      12,
+      0
+    ],
+    "index": 5
+  },
+  {
+    "name": "Orrery_Dial5_gold",
+    "mesh": "orrery/Orrery_Dial5_gold.pemesh",
+    "color": [
+      0.98,
+      0.59,
+      0.19
+    ],
+    "metal": 0.82,
+    "rough": 0.25,
+    "motion": "ring",
+    "pos": [
+      0,
+      12,
+      0
+    ],
+    "index": 5
+  },
+  {
+    "name": "Orrery_Dial5_fire",
+    "mesh": "orrery/Orrery_Dial5_fire.pemesh",
+    "color": [
+      1,
+      0.56,
+      0.13
+    ],
+    "metal": 0.36,
+    "rough": 0.27,
+    "motion": "ring",
+    "pos": [
+      0,
+      12,
+      0
+    ],
+    "index": 5,
+    "emission": [
+      6,
+      2.52,
+      0.39
+    ]
+  },
+  {
+    "name": "Orrery_Dial6_bronze",
+    "mesh": "orrery/Orrery_Dial6_bronze.pemesh",
+    "color": [
+      0.46,
+      0.205,
+      0.078
+    ],
+    "metal": 0.81,
+    "rough": 0.34,
+    "motion": "ring",
+    "pos": [
+      0,
+      12,
+      0
+    ],
+    "index": 6
+  },
+  {
+    "name": "Orrery_Dial6_night",
+    "mesh": "orrery/Orrery_Dial6_night.pemesh",
+    "color": [
+      0.022,
+      0.052,
+      0.065
+    ],
+    "metal": 0.55,
+    "rough": 0.31,
+    "motion": "ring",
+    "pos": [
+      0,
+      12,
+      0
+    ],
+    "index": 6
+  },
+  {
+    "name": "Orrery_Dial6_gold",
+    "mesh": "orrery/Orrery_Dial6_gold.pemesh",
+    "color": [
+      0.98,
+      0.59,
+      0.19
+    ],
+    "metal": 0.82,
+    "rough": 0.25,
+    "motion": "ring",
+    "pos": [
+      0,
+      12,
+      0
+    ],
+    "index": 6
+  },
+  {
+    "name": "Orrery_Dial6_fire",
+    "mesh": "orrery/Orrery_Dial6_fire.pemesh",
+    "color": [
+      1,
+      0.56,
+      0.13
+    ],
+    "metal": 0.36,
+    "rough": 0.27,
+    "motion": "ring",
+    "pos": [
+      0,
+      12,
+      0
+    ],
+    "index": 6,
+    "emission": [
+      6,
+      2.52,
+      0.39
+    ]
+  },
+  {
+    "name": "Orrery_Yoke_bronze",
+    "mesh": "orrery/Orrery_Yoke_bronze.pemesh",
+    "color": [
+      0.46,
+      0.205,
+      0.078
+    ],
+    "metal": 0.81,
+    "rough": 0.34,
+    "motion": "static"
+  },
+  {
+    "name": "Orrery_Yoke_night",
+    "mesh": "orrery/Orrery_Yoke_night.pemesh",
+    "color": [
+      0.022,
+      0.052,
+      0.065
+    ],
+    "metal": 0.55,
+    "rough": 0.31,
+    "motion": "static"
+  },
+  {
+    "name": "Orrery_Yoke_gold",
+    "mesh": "orrery/Orrery_Yoke_gold.pemesh",
+    "color": [
+      0.98,
+      0.59,
+      0.19
+    ],
+    "metal": 0.82,
+    "rough": 0.25,
+    "motion": "static"
+  },
+  {
+    "name": "Orrery_Yoke_fire",
+    "mesh": "orrery/Orrery_Yoke_fire.pemesh",
+    "color": [
+      1,
+      0.56,
+      0.13
+    ],
+    "metal": 0.36,
+    "rough": 0.27,
+    "motion": "glow",
+    "emission": [
+      6,
+      2.52,
+      0.39
+    ]
+  },
+  {
+    "name": "Orrery_Yoke_ivory",
+    "mesh": "orrery/Orrery_Yoke_ivory.pemesh",
+    "color": [
+      0.68,
+      0.56,
+      0.42
+    ],
+    "metal": 0.12,
+    "rough": 0.46,
+    "motion": "static"
+  },
+  {
+    "name": "Orrery_Pulse_fire",
+    "mesh": "orrery/Orrery_Pulse_fire.pemesh",
+    "color": [
+      1,
+      0.56,
+      0.13
+    ],
+    "metal": 0.36,
+    "rough": 0.27,
+    "motion": "wave",
+    "pos": [
+      0,
+      1.2,
+      0
+    ],
+    "emission": [
+      6,
+      2.52,
+      0.39
+    ]
+  }
+]
