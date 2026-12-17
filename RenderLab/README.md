@@ -2,6 +2,7 @@
 
 Open the **RenderLab** folder in PhasmaLauncher. Choose a **Startup scene**:
 
+- **Cedar.pescene** is a furnished forest house. Choose Player for the 24-second camera tour, spinning ceiling fan and flickering hearth.
 - **All.pescene** is the integrated observatory. Choose Player for the animated view.
 - **R01.pescene** through **R49.pescene** isolate a question about each numbered render pass. The numbers are identifiers, not execution order.
 - **Sky.pescene** tests atmospheric depth and backlighting separately.

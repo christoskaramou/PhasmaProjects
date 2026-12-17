@@ -12,6 +12,12 @@ On a cold start, time the tour from when the material build panel clears, not fr
 
 Static backlit lookout. Toggle fog off/on, then move start from 12 to 64 m. Compare matched angular crowns at 16/32/64/128/256 m left to right; inspect fading silhouettes, horizon and sheltered jambs for halos or haze before start. Raster distance fog uses the skybox, not volumetric occlusion, physical scattering or clouds.
 
+## Cedar — Forest retreat: The Cedar House
+
+[Cedar.pescene](Assets/Scenes/Cedar.pescene) · Play
+
+Play for a 24-second return dolly across the living room. Watch the walnut fan, the fire and the moving light on the hearth.
+
 ## R01 — Culling: Processional colonnade
 
 [R01.pescene](Assets/Scenes/R01.pescene) · Play

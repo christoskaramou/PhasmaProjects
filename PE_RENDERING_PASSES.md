@@ -2,9 +2,15 @@
 
 ## Final results — 2026-12-17
 
-Latest checkpoint: PE master `bdc3803a3`, PP main `4cfb25c`. Earlier graph review: PE `9c3dac457`, PP `b2bb580` plus local RenderLab and tracker. Reconciled against the live graph, shaders, settings and saved checks. **All 49 original IDs still match the graph.** The new 50th entry, `Atmosphere`, is tracked under C2. The original 49 have RenderLab fixtures and comparison sheets; a registered pass, a clean build or an isolated screenshot is not full acceptance.
+Latest checkpoint: PE master `ccfdef66d`, PP main `1fde405`. Earlier graph review: PE `9c3dac457`, PP `b2bb580` plus local RenderLab and tracker. Reconciled against the live graph, shaders, settings and saved checks. **All 49 original IDs still match the graph.** The new 50th entry, `Atmosphere`, is tracked under C2. The original 49 have RenderLab fixtures and [comparison sheets](../PhasmaEngine/build-render-c56fa72e/evidence/roadmap-1216/PE-PassVisuals/index.html); a registered pass, a clean build or an isolated screenshot is not full acceptance.
 
 **12 acceptance groups remain open:** Q2–3, L1–2 and L4, C1–3, G1–4. These are shared checks, not a count of unresolved passes. The family table and individual rows also track visual defects.
+
+**Release visual rerun, 2026-12-17 — [Vulkan left / DX12 right](../PhasmaEngine/build-render-c56fa72e/evidence/roadmap-1216/PE-LiveVisuals/inspection.png).** Six runs at `ccfdef66d` reproduced the outstanding issues. No new runtime warnings or errors.
+
+- R33: the filament still breaks at frame 180 (vertical step 76/255). [75% TAA dots](../PhasmaEngine/build-render-c56fa72e/evidence/roadmap-1216/PE-LiveVisuals/dots.png) persist after 14-frame circular alignment; p95 8.5, peak 36, 102 samples ≥8 vs 101 previously.
+- R43: Rim −1, 52%, frame 222, TAA off. Contour RMS fell from 0.498 → 0.418 px Vulkan and 0.499 → 0.417 px DX12, but width grew 0.27–0.29 px. TAA-on and cube seams not rerun.
+- R11: default stair line deviation 4.516 → 3.961, band 5.124 → 4.799 on both APIs. Custom 4×8 still regresses on one line (4.174 → 4.236). Direct-only identical. Motion not phase matched.
 
 **Updated R34 motion:** [75% TAA close-up](../PhasmaEngine/build-render-c56fa72e/evidence/roadmap-1216/PE-BandShape/linear-taa/cap-6x.webp) · [75% TAA loop](../PhasmaEngine/build-render-c56fa72e/evidence/roadmap-1216/PE-BandShape/linear-taa/crossing.webp) · [75% TAA MP4](../PhasmaEngine/build-render-c56fa72e/evidence/roadmap-1216/PE-BandShape/linear-taa/crossing.mp4) · [Native spatial loop](../PhasmaEngine/build-render-c56fa72e/evidence/roadmap-1216/PE-BandShape/linear-native/crossing.webp) · [Native spatial MP4](../PhasmaEngine/build-render-c56fa72e/evidence/roadmap-1216/PE-BandShape/linear-native/crossing.mp4). Left: `bdc3803a3`. Right: `5904077C…` shader. Frame 48 brightness rise fell from 6.50 to 0.94 at 75% TAA and from 4.56 to 0 at native TAA. A small highlight remains by the beacon.
 
@@ -86,7 +92,17 @@ Under PE `build-render-c56fa72e/evidence/roadmap-1216/`:
 - **R25:** No additional TAA trial adopted. Vulkan native at 14 s lost moving detail (16.641 → 14.432 and 14.645). Half-scale cut difference fell from 4.299 to 3.9701 but did not recover the original 3.6242. See `PE-MotionDisplay-finish/{cycle-native-vulkan,B-cycle-native-vulkan,half-vulkan}.log`.
 - **G3/G4:** Four added offline checks cover equal/unavailable GPU timestamps, partial Cook allocation failures, input and pacing, callback ownership and alias routing. They are not real-device or live hot-reload tests.
 
-**Sponza Release — all six fixed-reference FPS gates failed.** Ten snapshots at one-second intervals; app VRAM unchanged. These measurements predate the final R34 and AO checks. The corrected timestamp path was tested on both defaults and DX12 GI/SSR; Vulkan GI/SSR used the earlier timer. DX12 GI initially failed the immediate-mode check (60.6 FPS); the retry captured ten samples but may still be capped.
+**Sponza Release — all six fixed-reference comparisons passed on the 2026-12-17 rerun.** Immediate present, ten snapshots one second apart, unchanged references and app VRAM. Pre-launch GPU utilization 0–8%. [Results](../PhasmaEngine/build-render-c56fa72e/evidence/roadmap-1216/PE-PerfCurrent/summary.txt) and `PE-PerfCurrent/{default,gi,ssr}-{vulkan,dx12}.compare`. Vulkan default GPU time rose 1.462 → 1.582 ms, below the absolute regression threshold.
+
+| Scenario | Vulkan reference → measured FPS | DX12 reference → measured FPS |
+|---|---:|---:|
+| Default | 478.32 → 499.11 | 568.57 → 573.00 |
+| GI | 128.72 → 132.14 | 132.24 → 136.05 |
+| Ultra SSR | 325.78 → 326.25 | 357.11 → 350.47 |
+
+**Visual issue, separate from the Ultra timing:** [Heliostat Court](../PhasmaEngine/build-render-c56fa72e/evidence/roadmap-1216/PE-CourtView/42.png), DX12 High SSR, frame 42. The reflected sun is speckled and the ring is interrupted. [SSR on/off](../PhasmaEngine/build-render-c56fa72e/evidence/roadmap-1216/PE-CourtView/ssr.png). A private [full 30-step probe](../PhasmaEngine/build-render-c56fa72e/evidence/roadmap-1216/PE-CanalSSR/budget.png) recovered much of the sun, but the ring gaps persisted even at 128 steps. No production change.
+
+**Earlier, superseded run — all six FPS gates failed.** These measurements predate the final R34 and AO checks. The corrected timestamp path was tested on both defaults and DX12 GI/SSR; Vulkan GI/SSR used the earlier timer. DX12 GI initially failed the immediate-mode check (60.6 FPS); the retry captured ten samples but may still be capped.
 
 | Scenario | Vulkan reference → measured FPS | DX12 reference → measured FPS |
 |---|---:|---:|
@@ -98,7 +114,9 @@ Use `PE-FrameTime-finish/{fixed-vulkan,fixed-dx12,gi-vulkan,check-gi-dx12,ssr-vu
 
 ### Motion blur — 2026-12-17, R34
 
-**Frame 48 bright band (depth-checked samples → matched footprint).** In `MotionBlurPS.hlsl`, test neighboring depths at the actual subpixel tap rather than the rounded center. If reconstructed color at a recovered receding tap still includes the nearer cap, verify depth before moving into the exposed surface. No new blur filter. One conditional depth read; performance not verified.
+**Frame 48 bright band (depth-checked samples → matched footprint).** In `MotionBlurPS.hlsl`, test neighboring depths at the actual subpixel tap rather than the rounded center. If reconstructed color at a recovered receding tap still includes the nearer cap, verify depth before moving into the exposed surface. No new blur filter. One conditional depth read.
+
+- R34 crossing, 75% TAA Ultra, `bdc3803a3` → `ccfdef66d`: MotionBlurPass GPU time 0.3303 → 0.3361 ms Vulkan, 0.3645 → 0.3709 ms DX12 (reversed repeat 0.3651 → 0.3740 ms). Initial DX12 FPS loss of 8.4% did not repeat (+0.5%). [Frame 41](../PhasmaEngine/build-render-c56fa72e/evidence/roadmap-1216/PE-PerfCurrent/verified41.png): previous/current Vulkan above, blur-off Vulkan/current DX12 below. Dotted edge and streak persist on both revisions. Mean luma x1248–1252 y682→683 falls 64.8 → 50.6 vs 46.8 → 46.8 with blur off.
 
 - RenderLab, 2560×1369, two-step shutter, x1249–1264. The maximum upward reversal across y769–786 fell 6.50 → 0.9375 at 75% TAA (blur-off 0.75), 4.5625 → 0 native TAA, 0.4375 → 0 native spatial and stayed 0 at 75% spatial. DX12 and Vulkan reproduced these values. The lower y784 step remains 7 at 75% TAA. Inside the adjacent rim (x1265–1268), native spatial rise increased 10.25 → 10.50.
 - Contour y772→773: both recorded comparisons matched all 32 RGB pixels across those rows. The 75% TAA drop stayed 2.1875 (3.5 at x1263–1264). Equivalent width over five steps increased 2.83 → 3.00 px: the metric also includes the darkened y774. Native TAA retained a 2.25 drop; the strict RGB comparison failed by one blue level at x1250 y772 on each API.
@@ -290,6 +308,10 @@ Release, RTX 4080 SUPER, 2560×1369, local changes. Evidence under PE `build-ren
 - **R28**: Vulkan and DX12 `c7-auto_exposure-*/report.json` verified manual EV, tier metering, adaptation, disable/re-enable, volumes and cuts. With `PE_HDR_DISPLAY=1` on the two SDR outputs, `cut7-*.log` recorded the same center value 27/255 for the room, sun cut, held sun and return cut (0.045 ↔ 1.44 emissive, 0.03125 EV/s adaptation). Each cut requested its screenshot in the same Lua call as the camera turn. With auto exposure off the room read 3/255. Fallback only, not a physical HDR check. Individual profiler snapshots (histogram + reduction, ms, Low / Medium / High / Ultra / Custom stride 7): Vulkan 0.037 / 0.046 / 0.065 / 0.169 / 0.024; DX12 0.024 / 0.037 / 0.043 / 0.085 / 0.027. These validation-run samples are not ten-snapshot cost gates.
 
 - **C2 performance:** Sponza Release on RTX 4080 SUPER, High air/clouds/shafts enabled on both sides, immediate present, ten samples one second apart per build/API. Before → after the horizon change: Vulkan 398.47 → 419.89 FPS, 2.058 → 2.015 ms GPU; DX12 436.58 → 435.93 FPS, 1.958 → 1.881 ms GPU. VRAM unchanged, no threshold regressions (`skyperf-{vulkan,dx12}.compare.log`). Not an enabled-vs-disabled cost comparison.
+
+### R18 — legacy blended emission, 2026-12-17
+
+[Cedar, raster and full RT before/after](../PhasmaEngine/build-render-c56fa72e/evidence/roadmap-1216/PE-PT-Emission/fire.png). At the same frozen pose, full RT replaced emission with dark albedo and applied opacity twice. Empty texels also exhausted continuation rays, leaving a black polygon through the flames. `RayTrace.hlsl` now skips zero coverage at the hit LOD and composites emission once. At 2560×1369, x=[1340,1540), y=[700,813), pixels with red ≥180 went from 0 to 4,624 on DX12 and 0 to 4,623 on Vulkan (raster: 4,672 and 4,649). This is a static legacy RT check, not path tracing or general transparency acceptance. Overlapping nonempty layers still have a two-continuation limit.
 
 ### P5 — mixed panes and startup, 2026-12-16
 
