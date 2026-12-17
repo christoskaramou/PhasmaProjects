@@ -1,0 +1,10 @@
+<materialx version="1.39">
+  <open_pbr_surface name="finish" type="surfaceshader">
+    <input name="base_color" type="color3" value="0.83, 0.76, 0.59" />
+    <input name="base_metalness" type="float" value="0" />
+    <input name="specular_roughness" type="float" value="0.17" />
+  </open_pbr_surface>
+  <surfacematerial name="Pearl" type="material">
+    <input name="surfaceshader" type="surfaceshader" nodename="finish" />
+  </surfacematerial>
+</materialx>

@@ -1,0 +1,13 @@
+<materialx version="1.39">
+  <image name="warp" type="color3">
+    <input name="file" type="filename" value="Weave.png" />
+  </image>
+  <open_pbr_surface name="finish" type="surfaceshader">
+    <input name="base_color" type="color3" nodename="warp" />
+    <input name="base_metalness" type="float" value="0.25" />
+    <input name="specular_roughness" type="float" value="0.32" />
+  </open_pbr_surface>
+  <surfacematerial name="Weave" type="material">
+    <input name="surfaceshader" type="surfaceshader" nodename="finish" />
+  </surfacematerial>
+</materialx>
