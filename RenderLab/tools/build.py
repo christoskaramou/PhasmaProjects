@@ -82,7 +82,7 @@ def main():
     files = outputs(collect(codes), codes == set(CODES))
     if args.check:
         stale = [name for name, data in files.items()
-                 if not (ROOT / name).is_file() or (ROOT / name).read_bytes() != data.encode("utf-8")]
+                 if not (ROOT / name).is_file() or (ROOT / name).read_bytes().replace(b"\r\n", b"\n") != data.encode("utf-8")]
         if stale:
             parser.error("Missing or stale: " + ", ".join(stale))
         print(f"Checked {len(codes)} scenes, {len(files)} files")
